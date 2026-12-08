@@ -7,7 +7,8 @@
  *               Coleção "Coletânea ICM" é buscada pelo número; Avulsos e CIAs pelo nome.
  *    (alternativa simples: aba Coletanea com A=Numero, B=Louvor)
  *  - Listas:    criada pelo script. Uma linha por louvor cantado:
- *               Data | Culto | Ordem | Numero | Louvor | Avulso | Atualizado
+ *               Data | Culto | Ordem | Numero | Louvor | Colecao | Atualizado
+ *               (Colecao vazia = Coletânea ICM; CIAs, Avulsos ou Avulso digitado)
  *
  * Publicar: Implantar › Nova implantação › Tipo: App da Web
  *   Executar como: Eu · Quem pode acessar: Qualquer pessoa
@@ -16,7 +17,7 @@
 const ABA_LISTAS = 'Listas';
 const ABA_CAT = 'Louvores';
 const ABA_COL = 'Coletanea';
-const CAB = ['Data', 'Culto', 'Ordem', 'Numero', 'Louvor', 'Avulso', 'Atualizado'];
+const CAB = ['Data', 'Culto', 'Ordem', 'Numero', 'Louvor', 'Colecao', 'Atualizado'];
 
 function doGet() { const r = ler_(); r.catalogo = catalogo_(); return resposta_(r); }
 
@@ -52,12 +53,16 @@ function ler_() {
   linhas_().forEach(r => {
     const d = iso_(r[0]), t = String(r[1]), k = d + '|' + t;
     const l = g[k] = g[k] || { d, t, itens: [], upd: 0 };
-    l.itens.push({ o: Number(r[2]) || 0, n: String(r[3] || ''), t: String(r[4]) });
+    const num = String(r[3] || ''), col = String(r[5] || '');
+    const it = { o: Number(r[2]) || 0, n: col ? '' : num, t: String(r[4]) };
+    if (col && num) it.d = num;
+    if (col && col !== 'Avulso') it.c = col;
+    l.itens.push(it);
     l.upd = Math.max(l.upd, Number(r[6]) || 0);
   });
   const listas = Object.values(g).map(l => {
     l.itens.sort((a, b) => a.o - b.o);
-    l.itens = l.itens.map(({ n, t }) => ({ n, t }));
+    l.itens = l.itens.map(({ o, ...it }) => it);
     return l;
   });
   return { ok: true, listas };
@@ -77,7 +82,7 @@ function gravar_(listas) {
   keys.forEach(k => {
     const l = trocar[k];
     if (l.del) return;
-    (l.itens || []).forEach((it, i) => manter.push([l.d, l.t, i + 1, it.n || '', it.t, it.n ? '' : 'sim', l.upd || Date.now()]));
+    (l.itens || []).forEach((it, i) => manter.push([l.d, l.t, i + 1, it.n || it.d || '', it.t, it.n ? '' : (it.c || 'Avulso'), l.upd || Date.now()]));
   });
   manter.sort((a, b) => iso_(a[0]).localeCompare(iso_(b[0])) || String(a[1]).localeCompare(String(b[1])) || a[2] - b[2]);
   const n = sh.getLastRow();
@@ -104,7 +109,8 @@ function catalogo_() {
       const num = String(iN >= 0 ? r[iN] : '').trim();
       const n = icm && /^\d+$/.test(num) ? String(parseInt(num, 10)) : '';
       const curta = icm ? '' : /cia/i.test(c) ? 'CIAs' : /avuls/i.test(c) ? 'Avulsos' : c;
-      out.push([n, t, curta, iTom >= 0 ? String(r[iTom]).trim() : '', iTema >= 0 ? String(r[iTema]).trim() : '']);
+      const d = !icm && /^\d+$/.test(num) ? String(parseInt(num, 10)) : '';
+      out.push([n, t, curta, iTom >= 0 ? String(r[iTom]).trim() : '', iTema >= 0 ? String(r[iTema]).trim() : '', d]);
     });
     return out;
   }
