@@ -1,7 +1,9 @@
 # Lista de louvores · planilha compartilhada
 
-1. Crie uma planilha no Google Drive (ex.: "Louvores PC1").
-2. Crie a aba **Coletanea** com cabeçalho na linha 1: **A = Numero**, **B = Louvor**, e cole a coletânea a partir da linha 2.
+1. Use a planilha do catálogo (aba **Louvores** com cabeçalho `Coleção | Nº | Título | Tom | Tema`; as demais colunas são ignoradas).
+   A coleção "Coletânea ICM" é buscada pelo número; Avulsos e CIAs entram pelo nome, com a coleção ao lado.
+   Alternativa simples: aba **Coletanea** com A = Numero, B = Louvor.
+2. O app baixa o catálogo uma vez por dia (ou na primeira sincronização).
 3. Menu **Extensões › Apps Script**. Apague o conteúdo e cole o arquivo `louvores.gs`. Salve.
 4. **Implantar › Nova implantação**, tipo **App da Web**. Executar como: **Eu**. Quem pode acessar: **Qualquer pessoa**. Autorize quando pedir.
 5. Copie o endereço que termina em `/exec`.
