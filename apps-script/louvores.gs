@@ -3,19 +3,23 @@
  * Planilha compartilhada do histórico de louvores.
  *
  * Abas:
- *  - Coletanea: A=Numero, B=Louvor (cabeçalho na linha 1). Preenchida por você.
+ *  - Louvores:  catálogo com cabeçalho Coleção | Nº | Título | Tom | Tema (demais colunas são ignoradas).
+ *               Coleção "Coletânea ICM" é buscada pelo número; Avulsos e CIAs pelo nome.
+ *    (alternativa simples: aba Coletanea com A=Numero, B=Louvor)
  *  - Listas:    criada pelo script. Uma linha por louvor cantado:
- *               Data | Culto | Ordem | Numero | Louvor | Avulso | Atualizado
+ *               Data | Culto | Ordem | Numero | Louvor | Colecao | Atualizado
+ *               (Colecao vazia = Coletânea ICM; CIAs, Avulsos ou Avulso digitado)
  *
  * Publicar: Implantar › Nova implantação › Tipo: App da Web
  *   Executar como: Eu · Quem pode acessar: Qualquer pessoa
  * Copie o endereço que termina em /exec e cole no app (Louvores › Análise › Planilha compartilhada).
  */
 const ABA_LISTAS = 'Listas';
+const ABA_CAT = 'Louvores';
 const ABA_COL = 'Coletanea';
-const CAB = ['Data', 'Culto', 'Ordem', 'Numero', 'Louvor', 'Avulso', 'Atualizado'];
+const CAB = ['Data', 'Culto', 'Ordem', 'Numero', 'Louvor', 'Colecao', 'Atualizado'];
 
-function doGet() { return resposta_(ler_()); }
+function doGet() { const r = ler_(); r.catalogo = catalogo_(); return resposta_(r); }
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -23,7 +27,9 @@ function doPost(e) {
   try {
     const req = JSON.parse(e.postData.contents || '{}');
     if (req.acao === 'sync') gravar_(req.listas || []);
-    return resposta_(ler_());
+    const r = ler_();
+    if (req.cat) r.catalogo = catalogo_();
+    return resposta_(r);
   } catch (err) {
     return resposta_({ ok: false, erro: String(err) });
   } finally { lock.releaseLock(); }
@@ -47,22 +53,19 @@ function ler_() {
   linhas_().forEach(r => {
     const d = iso_(r[0]), t = String(r[1]), k = d + '|' + t;
     const l = g[k] = g[k] || { d, t, itens: [], upd: 0 };
-    l.itens.push({ o: Number(r[2]) || 0, n: String(r[3] || ''), t: String(r[4]) });
+    const num = String(r[3] || ''), col = String(r[5] || '');
+    const it = { o: Number(r[2]) || 0, n: col ? '' : num, t: String(r[4]) };
+    if (col && num) it.d = num;
+    if (col && col !== 'Avulso') it.c = col;
+    l.itens.push(it);
     l.upd = Math.max(l.upd, Number(r[6]) || 0);
   });
   const listas = Object.values(g).map(l => {
     l.itens.sort((a, b) => a.o - b.o);
-    l.itens = l.itens.map(({ n, t }) => ({ n, t }));
+    l.itens = l.itens.map(({ o, ...it }) => it);
     return l;
   });
-  const coletanea = {};
-  const col = SpreadsheetApp.getActive().getSheetByName(ABA_COL);
-  if (col && col.getLastRow() > 1) {
-    col.getRange(2, 1, col.getLastRow() - 1, 2).getValues().forEach(([n, t]) => {
-      if (String(n).trim() && String(t).trim()) coletanea[String(n).trim()] = String(t).trim();
-    });
-  }
-  return { ok: true, listas, coletanea };
+  return { ok: true, listas };
 }
 
 // Substitui as listas enviadas (a mais recente vence); lista vazia/del apaga
@@ -79,7 +82,7 @@ function gravar_(listas) {
   keys.forEach(k => {
     const l = trocar[k];
     if (l.del) return;
-    (l.itens || []).forEach((it, i) => manter.push([l.d, l.t, i + 1, it.n || '', it.t, it.n ? '' : 'sim', l.upd || Date.now()]));
+    (l.itens || []).forEach((it, i) => manter.push([l.d, l.t, i + 1, it.n || it.d || '', it.t, it.n ? '' : (it.c || 'Avulso'), l.upd || Date.now()]));
   });
   manter.sort((a, b) => iso_(a[0]).localeCompare(iso_(b[0])) || String(a[1]).localeCompare(String(b[1])) || a[2] - b[2]);
   const n = sh.getLastRow();
@@ -88,6 +91,37 @@ function gravar_(listas) {
     sh.getRange(2, 1, manter.length, 1).setNumberFormat('@');
     sh.getRange(2, 1, manter.length, CAB.length).setValues(manter.map(r => [iso_(r[0]), r[1], r[2], r[3], r[4], r[5], r[6]]));
   }
+}
+
+// Catálogo: [numero, titulo, colecao, tom, tema]
+function catalogo_() {
+  const ss = SpreadsheetApp.getActive(), out = [];
+  const cat = ss.getSheetByName(ABA_CAT);
+  if (cat && cat.getLastRow() > 1) {
+    const v = cat.getDataRange().getDisplayValues();
+    const h = v[0].map(x => String(x).trim().toLowerCase());
+    const col = nome => h.findIndex(x => x.indexOf(nome) === 0);
+    const iC = col('cole'), iN = col('n'), iT = col('t\u00edtulo') >= 0 ? col('t\u00edtulo') : col('titulo'), iTom = col('tom'), iTema = col('tema');
+    v.slice(1).forEach(r => {
+      const t = String(r[iT] || '').trim(); if (!t) return;
+      const c = iC >= 0 ? String(r[iC]).trim() : '';
+      const icm = !c || /colet[aâ]nea icm/i.test(c);
+      const num = String(iN >= 0 ? r[iN] : '').trim();
+      const n = icm && /^\d+$/.test(num) ? String(parseInt(num, 10)) : '';
+      const curta = icm ? '' : /cia/i.test(c) ? 'CIAs' : /avuls/i.test(c) ? 'Avulsos' : c;
+      const d = !icm && /^\d+$/.test(num) ? String(parseInt(num, 10)) : '';
+      out.push([n, t, curta, iTom >= 0 ? String(r[iTom]).trim() : '', iTema >= 0 ? String(r[iTema]).trim() : '', d]);
+    });
+    return out;
+  }
+  const sh = ss.getSheetByName(ABA_COL);
+  if (sh && sh.getLastRow() > 1) {
+    sh.getRange(2, 1, sh.getLastRow() - 1, 2).getDisplayValues().forEach(([n, t]) => {
+      n = String(n).trim(); t = String(t).trim();
+      if (t) out.push([/^\d+$/.test(n) ? String(parseInt(n, 10)) : n, t, '', '', '']);
+    });
+  }
+  return out;
 }
 
 function resposta_(o) {
