@@ -475,7 +475,8 @@ const LETRAS=['A','B','C','D','E','F'];
 const byNome=(a,b)=>a[0].localeCompare(b[0],'pt');
 async function fbEntrar(u){
   const btn=$('#gIn');$('#err').textContent='';btn.disabled=true;btn.lastChild.textContent='Abrindo…';
-  try{const F=await fbReady,a=await F.perfil(u.email);
+  try{const F=await fbReady;let a=await F.perfil(u.email);
+    if(!a&&confirm(`Se o app ainda não tem administrador, ${u.email} passa a ser o administrador. Continuar?`)){try{a=await F.tornarDono(u.email);toast('Conta configurada como administradora')}catch(e){}}
     if(!a){$('#err').textContent=`A conta ${u.email} ainda não tem acesso. Peça ao secretário para liberar.`;await F.sair();return}
     const scope=a.grupo||'',gn=await F.grupos(),ms=await F.membros(scope),grupos={};
     LETRAS.forEach(L=>{if((!scope||L===scope)&&(gn[L]||ms.some(m=>m.grupo===L)))grupos[L]=gn[L]||L});

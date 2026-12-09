@@ -25,6 +25,9 @@ const FB={
     try{return await signInWithPopup(auth,p)}
     catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')return signInWithRedirect(auth,p);throw e}},
   sair(){return signOut(auth)},
+  // primeira configuração: torna esta conta administradora, se ainda não houver nenhuma
+  async tornarDono(email){const e=em(email),b=writeBatch(db);
+    b.set(doc(db,'config','dono'),{email:e,em:serverTimestamp()});b.set(doc(db,'acesso',e),{grupo:'',admin:true});await b.commit();return {grupo:'',admin:true}},
   // acesso/{email}: {grupo:'' (geral) ou 'A'..'F', nome, admin}
   async perfil(email){const s=await getDoc(doc(db,'acesso',em(email)));return s.exists()?s.data():null},
   async grupos(){try{const s=await getDoc(doc(db,'config','grupos'));return s.exists()?s.data():{}}catch(e){return {}}},

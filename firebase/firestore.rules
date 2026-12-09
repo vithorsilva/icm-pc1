@@ -16,15 +16,21 @@ service cloud.firestore {
     function admin() { return temAcesso() && eu().get('admin', false) == true; }
     function geral() { return temAcesso() && eu().grupo == ''; }
     function doGrupo(g) { return temAcesso() && (eu().grupo == '' || eu().grupo == g); }
+    // primeira configuração: a primeira conta que entrar vira administradora (uma vez só)
+    function dono() { return /databases/$(database)/documents/config/dono; }
+    function primeiroDono() { return logado() && !exists(dono()) && getAfter(dono()).data.email == email(); }
 
     match /acesso/{e} {
       allow read: if (logado() && e == email()) || admin();
       allow write: if admin();
+      allow create: if e == email() && primeiroDono()
+        && request.resource.data.grupo == '' && request.resource.data.admin == true;
     }
 
     match /config/{id} {
       allow read: if temAcesso();
-      allow write: if admin();
+      allow write: if admin() && id != 'dono';
+      allow create: if id == 'dono' && primeiroDono();
     }
 
     // membros/{id}: nome, nomeCompleto, grupo, cat (A adulto, C CIAS), sit (M membro, V visitante), sexo, aniv (DD/MM)
