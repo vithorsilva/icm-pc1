@@ -1,0 +1,48 @@
+rules_version = '2';
+// Regras do banco do App Gestão PC1 (Firestore, projeto db-icm-app).
+// Cole este arquivo em Firebase > Firestore Database > Regras e toque em Publicar.
+//
+// Quem entra: só e-mails Google cadastrados em acesso/{email}.
+//   grupo ''        -> acesso geral (vê todos os grupos)
+//   grupo 'A'..'F'  -> só o próprio grupo
+//   admin true      -> importa a listagem e libera acessos
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logado() { return request.auth != null && request.auth.token.email_verified == true; }
+    function email() { return request.auth.token.email.lower(); }
+    function caminho() { return /databases/$(database)/documents/acesso/$(email()); }
+    function temAcesso() { return logado() && exists(caminho()); }
+    function eu() { return get(caminho()).data; }
+    function admin() { return temAcesso() && eu().get('admin', false) == true; }
+    function geral() { return temAcesso() && eu().grupo == ''; }
+    function doGrupo(g) { return temAcesso() && (eu().grupo == '' || eu().grupo == g); }
+
+    match /acesso/{e} {
+      allow read: if (logado() && e == email()) || admin();
+      allow write: if admin();
+    }
+
+    match /config/{id} {
+      allow read: if temAcesso();
+      allow write: if admin();
+    }
+
+    // membros/{id}: nome, nomeCompleto, grupo, cat (A adulto, C CIAS), sit (M membro, V visitante), sexo, aniv (DD/MM)
+    match /membros/{id} {
+      allow read: if doGrupo(resource.data.grupo);
+      allow write: if admin();
+    }
+
+    // presencas/{tipo_data_escopo}: tipo, data, escopo ('' geral ou 'A'..'F'), p (nomes), va, vc
+    match /presencas/{id} {
+      allow read: if doGrupo(resource.data.escopo);
+      allow create, update: if doGrupo(request.resource.data.escopo)
+        && (resource == null || doGrupo(resource.data.escopo));
+      allow delete: if admin();
+    }
+
+    match /{doc=**} {
+      allow read, write: if false;
+    }
+  }
+}
