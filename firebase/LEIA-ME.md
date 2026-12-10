@@ -12,7 +12,7 @@ O app usa o Firestore do projeto **db-icm-app** e login com conta Google. A conf
 ## No app
 
 1. Entre com Google. Como administrador, aparece **Administração** na tela inicial.
-2. **Listagem do mês**: escolha o CSV da Listagem Geral, confira quem entra, sai e troca de grupo e toque em **Gravar no banco**.
+2. **Listagem do mês**: escolha os dois PDFs do SGI (Listagem Geral e Lista de Aniversariantes do Ano), ou o CSV, confira quem entra, sai e troca de grupo e toque em **Gravar no banco**.
 3. **Quem tem acesso**: informe o e-mail Google de cada líder e o grupo dele (ou "Geral"). Cada líder vê só o próprio grupo.
 
 Todo mês, repita o passo 2 com a listagem nova.
@@ -24,7 +24,7 @@ Todo mês, repita o passo 2 com a listagem nova.
 | `acesso/{email}` | `grupo` ('' geral, 'A'..'F'), `admin` | a própria pessoa e administradores |
 | `config/grupos` | nome do líder de cada grupo | quem tem acesso |
 | `config/dono` | e-mail de quem configurou o app (criado uma vez) | quem tem acesso |
-| `config/listagem` | data e total da última importação | quem tem acesso |
+| `config/listagem` | referência e total da última importação | quem tem acesso |
 | `membros/{id}` | nome, nome completo, grupo, categoria, situação, sexo, aniversário (dd/mm) | geral: todos; líder: só o grupo |
 | `presencas/{id}` | próxima etapa | geral: todos; líder: só o grupo |
 
