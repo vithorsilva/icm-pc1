@@ -26,6 +26,6 @@ Todo mês, repita o passo 2 com a listagem nova.
 | `config/dono` | e-mail de quem configurou o app (criado uma vez) | quem tem acesso |
 | `config/listagem` | referência e total da última importação | quem tem acesso |
 | `membros/{id}` | nome, nome completo, grupo, categoria, situação, sexo, aniversário (dd/mm) | geral: todos; líder: só o grupo |
-| `presencas/{id}` | próxima etapa | geral: todos; líder: só o grupo |
+| `presencas/{tipo_data_escopo}` | tipo, data, escopo, nomes marcados, visitantes sem cadastro, quem gravou | geral: todos; líder: só o grupo |
 
 Nenhum dado pessoal fica neste repositório.

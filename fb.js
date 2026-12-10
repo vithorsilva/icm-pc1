@@ -43,6 +43,10 @@ const FB={
     return {removidos:atuais.docs.filter(d=>!novos.has(d.id)).length};
   },
   async listagem(){try{const s=await getDoc(doc(db,'config','listagem'));return s.exists()?s.data():null}catch(e){return null}},
+  // presencas/{tipo_data_escopo}
+  async presencas(escopo){const s=await getDocs(query(collection(db,'presencas'),where('escopo','==',escopo||'')));return s.docs.map(d=>d.data())},
+  async presenca(id){const s=await getDoc(doc(db,'presencas',id));return s.exists()?s.data():null},
+  salvarPresenca(id,d){return setDoc(doc(db,'presencas',id),d)},
   async acessos(){const s=await getDocs(collection(db,'acesso'));return s.docs.map(d=>Object.assign({email:d.id},d.data()))},
   salvarAcesso(email,d){return setDoc(doc(db,'acesso',em(email)),d)},
   removerAcesso(email){return deleteDoc(doc(db,'acesso',em(email)))}
