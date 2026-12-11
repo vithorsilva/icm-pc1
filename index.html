@@ -159,6 +159,9 @@ details.old summary{cursor:pointer;color:var(--muted);font-size:.88rem;margin-bo
 .rnums div{background:var(--alt);border-radius:10px;padding:10px;text-align:center}
 .rnums b{display:block;font-size:1.3rem}
 .rnums span{font-size:.72rem;color:var(--muted)}
+.rnums4{grid-template-columns:repeat(4,1fr)}.rnums4 b{color:var(--red)}
+@media(max-width:480px){.rnums4{grid-template-columns:repeat(2,1fr)}}
+.ritem .cats{display:block;font-size:.75rem;margin-top:2px}
 #rel tbody tr.cl{cursor:pointer}
 #rel tbody tr.cl td:first-child{color:var(--red);font-weight:600}
 .mlist .mr{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--alt);font-size:.88rem}
@@ -565,11 +568,13 @@ function relRender(){const M=$('#relMain'),top=RL.pilha[RL.pilha.length-1];$('#r
 function relDias(M){const E=rlEncontros().filter(e=>e.d.startsWith(RL.mes)),val=E.filter(e=>!e.qua);
   const med=val.length?Math.round(val.reduce((a,e)=>a+rlTotal(e.r),0)/val.length):0,dist=new Set();val.forEach(e=>(e.r.p||[]).forEach(n=>dist.add(n)));
   const cad=new Set(DB.p.map(p=>p[0])),dn=[...dist].filter(n=>cad.has(n)).length;
+  const tc={MA:0,MC:0,VA:0,VC:0};val.forEach(e=>{const t=stats(e.r).t;for(const k in tc)tc[k]+=t[k]});
   let h=`<div class="rnums"><div><b>${val.length}</b><span>encontros</span></div><div><b>${med}</b><span>média por encontro</span></div><div><b>${dn}</b><span>pessoas distintas</span></div></div>`;
-  h+=`<p class="note">Culto de quarta (Culto das Senhoras) aparece na lista, mas fica fora da média e das pessoas distintas.</p><div class="rlist">`;
+  h+=`<h2 class="sec">Totais do mês</h2><div class="rnums rnums4"><div><b>${tc.MA}</b><span>Membros (Adultos)</span></div><div><b>${tc.MC}</b><span>Membros (CIAS)</span></div><div><b>${tc.VA}</b><span>Visitantes (Adultos)</span></div><div><b>${tc.VC}</b><span>Visitantes (CIAS)</span></div></div>`;
+  h+=`<p class="note">Culto de quarta (Culto das Senhoras) aparece na lista, mas fica fora da média, das pessoas distintas e dos totais.</p><div class="rlist">`;
   if(!E.length)h+='<div class="empty">Nenhuma marcação neste mês.</div>';
   E.forEach((e,i)=>{const n=rlTotal(e.r),st=stats(e.r),mt=Object.entries(st.g).filter(([L])=>L).reduce((a,[,x])=>a+x.MA+x.MC,0);
-    h+=`<button class="ritem${e.qua?' qua':''}" data-i="${i}"><span class="dt">${e.d.slice(8)}/${e.d.slice(5,7)}<small>${DSEM[e.ds]}</small></span><span class="md"><b>${e.qua?'Culto das Senhoras':e.t}</b><br>${mt} membros · ${n-mt} visitantes</span><span class="n">${n}</span></button>`});
+    h+=`<button class="ritem${e.qua?' qua':''}" data-i="${i}"><span class="dt">${e.d.slice(8)}/${e.d.slice(5,7)}<small>${DSEM[e.ds]}</small></span><span class="md"><b>${e.qua?'Culto das Senhoras':e.t}</b><br>${mt} membros · ${n-mt} visitantes<span class="cats">M Adultos ${st.t.MA} · M CIAS ${st.t.MC} · V Adultos ${st.t.VA} · V CIAS ${st.t.VC}</span></span><span class="n">${n}</span></button>`});
   M.innerHTML=h+'</div>';M.querySelectorAll('.ritem').forEach(b=>b.onclick=()=>{RL.pilha.push({k:'dia',e:E[+b.dataset.i]});relRender()})}
 function relDia(M,e){$('#relT').textContent=`${e.qua?'Culto das Senhoras':e.t} · ${DSEM[e.ds]} ${fmt(e.d)}`;
   const st=stats(e.r);let h=`<div class="rnums"><div><b>${rlTotal(e.r)}</b><span>presentes</span></div><div><b>${(e.r.va||0)+(e.r.vc||0)}</b><span>visitantes sem cadastro</span></div><div><b>${pct(st.t.pc,st.t.cad)}</b><span>dos cadastrados</span></div></div>`;
