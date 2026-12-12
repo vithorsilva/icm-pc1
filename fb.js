@@ -49,7 +49,24 @@ const FB={
   salvarPresenca(id,d){return setDoc(doc(db,'presencas',id),d)},
   async acessos(){const s=await getDocs(collection(db,'acesso'));return s.docs.map(d=>Object.assign({email:d.id},d.data()))},
   salvarAcesso(email,d){return setDoc(doc(db,'acesso',em(email)),d)},
-  removerAcesso(email){return deleteDoc(doc(db,'acesso',em(email)))}
+  removerAcesso(email){return deleteDoc(doc(db,'acesso',em(email)))},
+  // louvores/{id}: n (número da coletânea, '' se avulso), t, c (coleção), tom, tema, l (letra), p (partitura), e (ensaio)
+  async louvores(){const s=await getDocs(collection(db,'louvores'));return s.docs.map(d=>d.data())},
+  // config/louvores: {letra: modelo do link da letra e cifra, com {id}}
+  async louvoresConfig(){try{const s=await getDoc(doc(db,'config','louvores'));return s.exists()?s.data():{}}catch(e){return {}}},
+  // listas/{data|tipo}: d, t, itens [{n, t, c?}], upd, del
+  async listasLouvor(){const s=await getDocs(collection(db,'listas'));return s.docs.map(d=>d.data())},
+  salvarLista(id,d){return setDoc(doc(db,'listas',id),d)},
+  // importação do catálogo (admin): substitui a coletânea/avulsos e grava as listas do arquivo
+  async importarLouvores({catalogo,letra,listas}){
+    const atuais=await getDocs(collection(db,'louvores')),novos=new Set(catalogo.map(x=>x.id));
+    const ops=[];atuais.docs.forEach(d=>{if(!novos.has(d.id))ops.push(b=>b.delete(d.ref))});
+    catalogo.forEach(({id,...x})=>ops.push(b=>b.set(doc(db,'louvores',id),x)));
+    ops.push(b=>b.set(doc(db,'config','louvores'),{letra:letra||'',em:serverTimestamp(),por:auth.currentUser?auth.currentUser.email:''}));
+    (listas||[]).forEach(({id,...x})=>ops.push(b=>b.set(doc(db,'listas',id),x)));
+    for(let i=0;i<ops.length;i+=400){const b=writeBatch(db);ops.slice(i,i+400).forEach(f=>f(b));await b.commit()}
+    return {louvores:catalogo.length,removidos:atuais.docs.filter(d=>!novos.has(d.id)).length,listas:(listas||[]).length};
+  }
 };
 window.PC1FB=FB;
 window.dispatchEvent(new Event('pc1fb'));
