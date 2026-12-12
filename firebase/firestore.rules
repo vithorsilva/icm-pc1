@@ -47,6 +47,17 @@ service cloud.firestore {
       allow delete: if admin();
     }
 
+    // louvores/{id}: catálogo (coletânea 2027, avulsos e CIAs). Qualquer conta Google pode ler; só administradores gravam.
+    match /louvores/{id} {
+      allow read: if logado();
+      allow write: if admin();
+    }
+
+    // listas/{data|tipo}: listas de louvores de cada culto (sem dados pessoais). Quem tem acesso lê e grava.
+    match /listas/{id} {
+      allow read, write: if temAcesso();
+    }
+
     match /{doc=**} {
       allow read, write: if false;
     }
