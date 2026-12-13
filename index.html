@@ -624,6 +624,7 @@ function relDias(M){const E=rlEncontros().filter(e=>e.d.startsWith(RL.mes)),val=
   h+=`<h2 class="sec">Média por encontro</h2><div class="rnums rnums4"><div><b>${mdf('MA')}</b><span>Membros (Adultos)</span></div><div><b>${mdf('MC')}</b><span>Membros (CIAS)</span></div><div><b>${mdf('VA')}</b><span>Visitantes (Adultos)</span></div><div><b>${mdf('VC')}</b><span>Visitantes (CIAS)</span></div></div>`;
   h+=`<h2 class="sec">Destaques do mês</h2><div class="rnums rnums3"><div><b>${best?best.n:0}</b><span>presença máxima${best?' · '+dd(best.e):''}</span></div><div><b>${bc?bc.n:'–'}</b><span>melhor culto${bc?' · '+dd(bc.e):''}</span></div><div><b>${be?be.n:'–'}</b><span>melhor EBD${be?' · '+dd(be.e):''}</span></div></div>`;
   h+=`<h2 class="sec">Evolução da presença</h2><div class="chart">${relLinha(val)}</div>`;
+  h+=relPorGrupo(val);
   h+=`<p class="note">Culto de quarta (Culto das Senhoras) aparece na lista, mas fica fora da média, dos destaques, do gráfico e das pessoas distintas.</p><div class="rlist">`;
   if(!E.length)h+='<div class="empty">Nenhuma marcação neste mês.</div>';
   E.forEach((e,i)=>{const n=rlTotal(e.r),st=stats(e.r),mt=Object.entries(st.g).filter(([L])=>L).reduce((a,[,x])=>a+x.MA+x.MC,0);
@@ -634,6 +635,13 @@ function relPdf(){const P=$('#relPrint'),tt=document.title,sub=RL.v==='dias'?'Di
   document.title='Relatorio-PC1-'+RL.mes;
   const fim=()=>{document.title=tt;P.innerHTML='';window.removeEventListener('afterprint',fim)};
   window.addEventListener('afterprint',fim);window.print()}
+function relPorGrupo(val){const n=val.length;if(!n||!Object.keys(DB.grupos).length)return '';
+  const rows=Object.entries(DB.grupos).map(([L,l])=>{const dist=new Set();let s=0;
+    val.forEach(e=>{const x=stats(e.r).g[L];s+=x.MA+x.MC;x.nomes.forEach(p=>dist.add(p[0]))});
+    return {L,l,cad:DB.p.filter(p=>p[1]===L).length,v:dist.size,m:s/n}});
+  let h=`<h2 class="sec">Por grupo no mês</h2><div class="tbl"><table><thead><tr><th>Grupo</th><th>Cadastr.</th><th>Vieram</th><th>%</th><th>Média/enc.</th></tr></thead><tbody>`;
+  rows.forEach(r=>{h+=`<tr><td><span class="gdot" style="background:${GC[r.L]}"></span>${r.L} · ${escH(r.l)}</td><td>${r.cad}</td><td><b>${r.v}</b></td><td>${pct(r.v,r.cad)}</td><td>${String(Math.round(r.m*10)/10).replace('.',',')}</td></tr>`});
+  return h+'</tbody></table></div><p class="note">Vieram = pessoas distintas do grupo com ao menos uma presença no mês. Média/enc. = presentes do grupo por encontro.</p>'}
 function relLinha(val){const pts=val.map(e=>rlTotal(e.r)),n=pts.length;if(n<2)return '<p class="note">O gráfico aparece quando houver pelo menos dois encontros no mês.</p>';
   const W=320,H=160,pl=30,pr=10,pt=12,pb=28,ym=Math.max(...pts)*1.1||1,X=i=>pl+i*(W-pl-pr)/(n-1),Y=v=>H-pb-(v/ym)*(H-pb-pt),step=Math.ceil(n/8),dm=e=>e.d.slice(8)+'/'+e.d.slice(5,7);
   const grid=[0,0.5,1].map(f=>{const v=Math.round(ym*f),y=Y(v).toFixed(1);return `<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#E5E5E5"/><text x="${pl-4}" y="${+y+3}" text-anchor="end" font-size="9" fill="#7A7A7A">${v}</text>`}).join('');
