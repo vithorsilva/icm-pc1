@@ -620,8 +620,8 @@ function relDias(M){const E=rlEncontros().filter(e=>e.d.startsWith(RL.mes)),val=
   const mdf=k=>val.length?String(Math.round(tc[k]/val.length*10)/10).replace('.',','):'0';
   const pick=f=>val.filter(f).reduce((a,e)=>{const n=rlTotal(e.r);return !a||n>a.n?{e,n}:a},null);
   const best=pick(()=>true),bc=pick(e=>e.t==='Culto'),be=pick(e=>e.t==='EBD'),dd=x=>x.d.slice(8)+'/'+x.d.slice(5,7);
-  let h=`<div class="rnums"><div><b>${val.length}</b><span>encontros</span></div><div><b>${med}</b><span>média por encontro</span></div><div><b>${dn}</b><span>pessoas distintas</span></div></div>`;
-  h+=`<h2 class="sec">Média por encontro</h2><div class="rnums rnums4"><div><b>${mdf('MA')}</b><span>Membros (Adultos)</span></div><div><b>${mdf('MC')}</b><span>Membros (CIAS)</span></div><div><b>${mdf('VA')}</b><span>Visitantes (Adultos)</span></div><div><b>${mdf('VC')}</b><span>Visitantes (CIAS)</span></div></div>`;
+  let h=`<div class="rnums"><div><b>${val.length}</b><span>cultos</span></div><div><b>${med}</b><span>média por culto</span></div><div><b>${dn}</b><span>pessoas distintas</span></div></div>`;
+  h+=`<h2 class="sec">Média por culto</h2><div class="rnums rnums4"><div><b>${mdf('MA')}</b><span>Membros (Adultos)</span></div><div><b>${mdf('MC')}</b><span>Membros (CIAS)</span></div><div><b>${mdf('VA')}</b><span>Visitantes (Adultos)</span></div><div><b>${mdf('VC')}</b><span>Visitantes (CIAS)</span></div></div>`;
   h+=`<h2 class="sec">Destaques do mês</h2><div class="rnums rnums3"><div><b>${best?best.n:0}</b><span>presença máxima${best?' · '+dd(best.e):''}</span></div><div><b>${bc?bc.n:'–'}</b><span>melhor culto${bc?' · '+dd(bc.e):''}</span></div><div><b>${be?be.n:'–'}</b><span>melhor EBD${be?' · '+dd(be.e):''}</span></div></div>`;
   h+=`<h2 class="sec">Evolução da presença</h2><div class="chart">${relLinha(val)}</div>`;
   h+=relPorGrupo(val);
@@ -639,10 +639,10 @@ function relPorGrupo(val){const n=val.length;if(!n||!Object.keys(DB.grupos).leng
   const rows=Object.entries(DB.grupos).map(([L,l])=>{const dist=new Set();let s=0;
     val.forEach(e=>{const x=stats(e.r).g[L];s+=x.MA+x.MC;x.nomes.forEach(p=>dist.add(p[0]))});
     return {L,l,cad:DB.p.filter(p=>p[1]===L).length,v:dist.size,m:s/n}});
-  let h=`<h2 class="sec">Por grupo no mês</h2><div class="tbl"><table><thead><tr><th>Grupo</th><th>Cadastr.</th><th>Vieram</th><th>%</th><th>Média/enc.</th></tr></thead><tbody>`;
+  let h=`<h2 class="sec">Por grupo no mês</h2><div class="tbl"><table><thead><tr><th>Grupo</th><th>Cadastr.</th><th>Vieram</th><th>%</th><th>Média/culto</th></tr></thead><tbody>`;
   rows.forEach(r=>{h+=`<tr><td><span class="gdot" style="background:${GC[r.L]}"></span>${r.L} · ${escH(r.l)}</td><td>${r.cad}</td><td><b>${r.v}</b></td><td>${pct(r.v,r.cad)}</td><td>${String(Math.round(r.m*10)/10).replace('.',',')}</td></tr>`});
-  return h+'</tbody></table></div><p class="note">Vieram = pessoas distintas do grupo com ao menos uma presença no mês. Média/enc. = presentes do grupo por encontro.</p>'}
-function relLinha(val){const pts=val.map(e=>rlTotal(e.r)),n=pts.length;if(n<2)return '<p class="note">O gráfico aparece quando houver pelo menos dois encontros no mês.</p>';
+  return h+'</tbody></table></div><p class="note">Vieram = pessoas distintas do grupo com ao menos uma presença no mês. Média/culto = presentes do grupo por culto.</p>'}
+function relLinha(val){const pts=val.map(e=>rlTotal(e.r)),n=pts.length;if(n<2)return '<p class="note">O gráfico aparece quando houver pelo menos dois cultos no mês.</p>';
   const W=320,H=160,pl=30,pr=10,pt=12,pb=28,ym=Math.max(...pts)*1.1||1,X=i=>pl+i*(W-pl-pr)/(n-1),Y=v=>H-pb-(v/ym)*(H-pb-pt),step=Math.ceil(n/8),dm=e=>e.d.slice(8)+'/'+e.d.slice(5,7);
   const grid=[0,0.5,1].map(f=>{const v=Math.round(ym*f),y=Y(v).toFixed(1);return `<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#E5E5E5"/><text x="${pl-4}" y="${+y+3}" text-anchor="end" font-size="9" fill="#7A7A7A">${v}</text>`}).join('');
   const path=pts.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
@@ -659,20 +659,20 @@ function rlDados(){const {de,ate}=rlPeriodo(),E=rlEncontros().filter(e=>e.d>=de&
   E.forEach(e=>(e.r.p||[]).forEach(n=>{c[n]=(c[n]||0)+1}));return {E,c}}
 function relGrupos(M){const {E,c}=rlDados(),n=E.length;
   let h=`<div class="chips" id="relPer">${[[1,'Mês'],[3,'3 meses'],[6,'6 meses'],[12,'12 meses']].map(([v,t])=>`<button class="chip${RL.per===v?' on':''}" data-p="${v}">${t}</button>`).join('')}<button class="chip${RL.qua?' on':''}" data-q="1">Incluir quarta</button></div>`;
-  h+=`<p class="note">${rlNomeMes()} · ${n} encontro${n===1?'':'s'}${RL.qua?'':' (sem o culto de quarta)'}. Toque num grupo para ver os membros.</p>`;
-  h+='<div class="tbl"><table><thead><tr><th>Grupo</th><th>Cadastr.</th><th>Vieram</th><th>%</th><th>Média/enc.</th><th>Faltaram</th></tr></thead><tbody>';
+  h+=`<p class="note">${rlNomeMes()} · ${n} culto${n===1?'':'s'}${RL.qua?'':' (sem o culto de quarta)'}. Toque num grupo para ver os membros.</p>`;
+  h+='<div class="tbl"><table><thead><tr><th>Grupo</th><th>Cadastr.</th><th>Vieram</th><th>%</th><th>Média/culto</th><th>Faltaram</th></tr></thead><tbody>';
   const T={cad:0,v:0,s:0};
   for(const [L,l] of Object.entries(DB.grupos)){const ms=DB.p.filter(p=>p[1]===L),v=ms.filter(p=>c[p[0]]).length,s=ms.reduce((a,p)=>a+(c[p[0]]||0),0);T.cad+=ms.length;T.v+=v;T.s+=s;
     h+=`<tr class="cl" data-g="${L}"><td><span class="gdot" style="background:${GC[L]}"></span>${L} · ${escH(l)}</td><td>${ms.length}</td><td><b>${v}</b></td><td>${pct(v,ms.length)}</td><td>${n?(s/n).toFixed(1).replace('.',','):'–'}</td><td>${ms.length-v}</td></tr>`}
   if(Object.keys(DB.grupos).length>1)h+=`<tr class="tot"><td>Total</td><td>${T.cad}</td><td>${T.v}</td><td>${pct(T.v,T.cad)}</td><td>${n?(T.s/n).toFixed(1).replace('.',','):'–'}</td><td>${T.cad-T.v}</td></tr>`;
-  h+='</tbody></table></div><p class="note">Vieram = pessoas distintas com ao menos uma presença no período. Média/enc. = presentes do grupo por encontro.</p>';
+  h+='</tbody></table></div><p class="note">Vieram = pessoas distintas com ao menos uma presença no período. Média/culto = presentes do grupo por culto.</p>';
   M.innerHTML=h;
   M.querySelector('#relPer').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q)RL.qua=!RL.qua;else RL.per=+b.dataset.p;relRender()};
   M.querySelectorAll('tr.cl').forEach(r=>r.onclick=()=>{RL.pilha.push({k:'grupo',g:r.dataset.g});relRender()})}
 function relGrupo(M,L){$('#relT').textContent=`Grupo ${L} · ${DB.grupos[L]||''}`;const {E,c}=rlDados(),n=E.length,ms=DB.p.filter(p=>p[1]===L);
   const ult={};E.forEach(e=>(e.r.p||[]).forEach(x=>{ult[x]=e.d}));
   const vi=ms.filter(p=>c[p[0]]).sort((a,b)=>c[b[0]]-c[a[0]]||byNome(a,b)),nv=ms.filter(p=>!c[p[0]]).sort(byNome);
-  let h=`<p class="note">${rlNomeMes()} · ${n} encontro${n===1?'':'s'}${RL.qua?'':' (sem o culto de quarta)'}</p><div class="rnums"><div><b>${vi.length}</b><span>vieram</span></div><div><b>${nv.length}</b><span>não vieram</span></div><div><b>${pct(vi.length,ms.length)}</b><span>do grupo</span></div></div>`;
+  let h=`<p class="note">${rlNomeMes()} · ${n} culto${n===1?'':'s'}${RL.qua?'':' (sem o culto de quarta)'}</p><div class="rnums"><div><b>${vi.length}</b><span>vieram</span></div><div><b>${nv.length}</b><span>não vieram</span></div><div><b>${pct(vi.length,ms.length)}</b><span>do grupo</span></div></div>`;
   h+=`<h2 class="sec">Vieram (${vi.length})</h2><div class="mlist">`;
   vi.forEach(p=>{const q=c[p[0]];h+=`<div class="mr"><span class="nm2">${escH(p[0])}<br><span class="note" style="margin:0">última: ${fmt(ult[p[0]])}${p[3]==='V'?' · visitante':''}</span></span><span class="bar2"><i style="width:${n?Math.round(q/n*100):0}%"></i></span><span class="q">${q}/${n}</span></div>`});
   h+=`</div><h2 class="sec">Não vieram no período (${nv.length})</h2><div class="mlist">`;
