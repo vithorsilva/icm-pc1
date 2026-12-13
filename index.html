@@ -164,6 +164,9 @@ details.old summary{cursor:pointer;color:var(--muted);font-size:.88rem;margin-bo
 .rnums b{display:block;font-size:1.3rem}
 .rnums span{font-size:.72rem;color:var(--muted)}
 .rnums4{grid-template-columns:repeat(4,1fr)}.rnums4 b{color:var(--red)}
+.rnums2{grid-template-columns:repeat(2,1fr)}.rnums2 b{color:var(--red)}
+.chart{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
+.chart svg{display:block}
 @media(max-width:480px){.rnums4{grid-template-columns:repeat(2,1fr)}}
 .ritem .cats{display:block;font-size:.75rem;margin-top:2px}
 #rel tbody tr.cl{cursor:pointer}
@@ -598,13 +601,24 @@ function relDias(M){const E=rlEncontros().filter(e=>e.d.startsWith(RL.mes)),val=
   const med=val.length?Math.round(val.reduce((a,e)=>a+rlTotal(e.r),0)/val.length):0,dist=new Set();val.forEach(e=>(e.r.p||[]).forEach(n=>dist.add(n)));
   const cad=new Set(DB.p.map(p=>p[0])),dn=[...dist].filter(n=>cad.has(n)).length;
   const tc={MA:0,MC:0,VA:0,VC:0};val.forEach(e=>{const t=stats(e.r).t;for(const k in tc)tc[k]+=t[k]});
+  const mdf=k=>val.length?String(Math.round(tc[k]/val.length*10)/10).replace('.',','):'0';
+  const best=val.reduce((a,e)=>{const n=rlTotal(e.r);return !a||n>a.n?{e,n}:a},null);
   let h=`<div class="rnums"><div><b>${val.length}</b><span>encontros</span></div><div><b>${med}</b><span>média por encontro</span></div><div><b>${dn}</b><span>pessoas distintas</span></div></div>`;
-  h+=`<h2 class="sec">Totais do mês</h2><div class="rnums rnums4"><div><b>${tc.MA}</b><span>Membros (Adultos)</span></div><div><b>${tc.MC}</b><span>Membros (CIAS)</span></div><div><b>${tc.VA}</b><span>Visitantes (Adultos)</span></div><div><b>${tc.VC}</b><span>Visitantes (CIAS)</span></div></div>`;
-  h+=`<p class="note">Culto de quarta (Culto das Senhoras) aparece na lista, mas fica fora da média, das pessoas distintas e dos totais.</p><div class="rlist">`;
+  h+=`<h2 class="sec">Média por encontro</h2><div class="rnums rnums4"><div><b>${mdf('MA')}</b><span>Membros (Adultos)</span></div><div><b>${mdf('MC')}</b><span>Membros (CIAS)</span></div><div><b>${mdf('VA')}</b><span>Visitantes (Adultos)</span></div><div><b>${mdf('VC')}</b><span>Visitantes (CIAS)</span></div></div>`;
+  h+=`<h2 class="sec">Destaque do mês</h2><div class="rnums rnums2"><div><b>${best?best.n:0}</b><span>presença máxima</span></div><div><b>${best?best.e.d.slice(8)+'/'+best.e.d.slice(5,7):'–'}</b><span>melhor culto${best?': '+best.e.t:''}</span></div></div>`;
+  h+=`<h2 class="sec">Evolução da presença</h2><div class="chart">${relLinha(val)}</div>`;
+  h+=`<p class="note">Culto de quarta (Culto das Senhoras) aparece na lista, mas fica fora da média, dos destaques, do gráfico e das pessoas distintas.</p><div class="rlist">`;
   if(!E.length)h+='<div class="empty">Nenhuma marcação neste mês.</div>';
   E.forEach((e,i)=>{const n=rlTotal(e.r),st=stats(e.r),mt=Object.entries(st.g).filter(([L])=>L).reduce((a,[,x])=>a+x.MA+x.MC,0);
     h+=`<button class="ritem${e.qua?' qua':''}" data-i="${i}"><span class="dt">${e.d.slice(8)}/${e.d.slice(5,7)}<small>${DSEM[e.ds]}</small></span><span class="md"><b>${e.qua?'Culto das Senhoras':e.t}</b><br>${mt} membros · ${n-mt} visitantes<span class="cats">M Adultos ${st.t.MA} · M CIAS ${st.t.MC} · V Adultos ${st.t.VA} · V CIAS ${st.t.VC}</span></span><span class="n">${n}</span></button>`});
   M.innerHTML=h+'</div>';M.querySelectorAll('.ritem').forEach(b=>b.onclick=()=>{RL.pilha.push({k:'dia',e:E[+b.dataset.i]});relRender()})}
+function relLinha(val){const pts=val.map(e=>rlTotal(e.r)),n=pts.length;if(n<2)return '<p class="note">O gráfico aparece quando houver pelo menos dois encontros no mês.</p>';
+  const W=320,H=160,pl=30,pr=10,pt=12,pb=28,ym=Math.max(...pts)*1.1||1,X=i=>pl+i*(W-pl-pr)/(n-1),Y=v=>H-pb-(v/ym)*(H-pb-pt),step=Math.ceil(n/8),dm=e=>e.d.slice(8)+'/'+e.d.slice(5,7);
+  const grid=[0,0.5,1].map(f=>{const v=Math.round(ym*f),y=Y(v).toFixed(1);return `<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#E5E5E5"/><text x="${pl-4}" y="${+y+3}" text-anchor="end" font-size="9" fill="#7A7A7A">${v}</text>`}).join('');
+  const path=pts.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+  const dots=pts.map((v,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3" fill="#C1272D"><title>${dm(val[i])}: ${v}</title></circle>`).join('');
+  const labs=val.map((e,i)=>i%step===0||i===n-1?`<text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="9" fill="#7A7A7A">${dm(e)}</text>`:'').join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Evolução da presença no mês">${grid}<path d="${path}" fill="none" stroke="#C1272D" stroke-width="2"/>${dots}${labs}</svg>`}
 function relDia(M,e){$('#relT').textContent=`${e.qua?'Culto das Senhoras':e.t} · ${DSEM[e.ds]} ${fmt(e.d)}`;
   const st=stats(e.r);let h=`<div class="rnums"><div><b>${rlTotal(e.r)}</b><span>presentes</span></div><div><b>${(e.r.va||0)+(e.r.vc||0)}</b><span>visitantes sem cadastro</span></div><div><b>${pct(st.t.pc,st.t.cad)}</b><span>dos cadastrados</span></div></div>`;
   h+=`<h2 class="sec">Por grupo</h2><div class="tbl"><table>${tabelaGrupos(e.r)}</table></div><h2 class="sec">Presentes</h2><div class="mlist">`;
