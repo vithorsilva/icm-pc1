@@ -3,7 +3,7 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut}
   from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js';
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,getDocs,collection,query,where,writeBatch,setDoc,deleteDoc,serverTimestamp}
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,getDocs,collection,query,where,writeBatch,setDoc,deleteDoc,serverTimestamp,onSnapshot}
   from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js';
 
 const app=initializeApp({
@@ -47,6 +47,8 @@ const FB={
   async presencas(escopo){const s=await getDocs(query(collection(db,'presencas'),where('escopo','==',escopo||'')));return s.docs.map(d=>d.data())},
   async presenca(id){const s=await getDoc(doc(db,'presencas',id));return s.exists()?s.data():null},
   salvarPresenca(id,d){return setDoc(doc(db,'presencas',id),d)},
+  // ao vivo: avisa sempre que alguém grava presença no escopo (inclusive em outro aparelho)
+  ouvirPresencas(escopo,cb){return onSnapshot(query(collection(db,'presencas'),where('escopo','==',escopo||'')),s=>cb(s.docs.map(d=>d.data())),e=>console.warn('presenças ao vivo',e))},
   async acessos(){const s=await getDocs(collection(db,'acesso'));return s.docs.map(d=>Object.assign({email:d.id},d.data()))},
   salvarAcesso(email,d){return setDoc(doc(db,'acesso',em(email)),d)},
   removerAcesso(email){return deleteDoc(doc(db,'acesso',em(email)))},
