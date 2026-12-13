@@ -498,8 +498,8 @@ h3.rsec{font-size:.98rem;margin:20px 0 2px}
     <div class="hrow" id="relCtl">
       <div class="seg" id="relV"><button data-v="dias" class="on">Dia a dia</button><button data-v="grupos">Grupos</button></div>
       <input type="month" id="relMes" aria-label="Mês">
-      <button class="pdfbtn" id="relPdf" aria-label="Exportar para PDF">PDF</button>
     </div>
+    <div class="hrow" id="relPdfRow"><button class="pdfbtn" id="relPdf" aria-label="Exportar para PDF">Exportar PDF</button></div>
   </header>
   <main id="relMain"></main>
 </div>
@@ -633,9 +633,10 @@ function relDias(M){const E=rlEncontros().filter(e=>e.d.startsWith(RL.mes)),val=
   E.forEach((e,i)=>{const n=rlTotal(e.r),st=stats(e.r),mt=Object.entries(st.g).filter(([L])=>L).reduce((a,[,x])=>a+x.MA+x.MC,0);
     h+=`<button class="ritem${e.qua?' qua':''}" data-i="${i}"><span class="dt">${e.d.slice(8)}/${e.d.slice(5,7)}<small>${DSEM[e.ds]}</small></span><span class="md"><b>${e.qua?'Culto das Senhoras':e.t}</b><br>${mt} membros · ${n-mt} visitantes<span class="cats">M Adultos ${st.t.MA} · M CIAS ${st.t.MC} · V Adultos ${st.t.VA} · V CIAS ${st.t.VC}</span></span><span class="n">${n}</span></button>`});
   M.innerHTML=h+'</div>';M.querySelectorAll('.ritem').forEach(b=>b.onclick=()=>{RL.pilha.push({k:'dia',e:E[+b.dataset.i]});relRender()})}
-function relPdf(){const P=$('#relPrint'),tt=document.title,sub=RL.v==='dias'?'Dia a dia':'Grupos';
-  P.innerHTML=`<div class="pp-head"><b>Relatórios · ${sub}</b><span>${rlNomeMes()}</span></div><main>${$('#relMain').innerHTML}</main>`;
-  document.title='Relatorio-PC1-'+RL.mes;
+function relPdf(){const P=$('#relPrint'),tt=document.title,top=RL.pilha[RL.pilha.length-1];
+  const titulo=top?$('#relT').textContent:'Relatórios · '+(RL.v==='dias'?'Dia a dia':'Grupos');
+  P.innerHTML=`<div class="pp-head"><b>${escH(titulo)}</b><span>${rlNomeMes()}</span></div><main>${$('#relMain').innerHTML}</main>`;
+  document.title=top?(top.k==='dia'?'Culto-'+top.e.d:'Grupo-'+top.g)+'-PC1':'Relatorio-PC1-'+RL.mes;
   const fim=()=>{document.title=tt;P.innerHTML='';window.removeEventListener('afterprint',fim)};
   window.addEventListener('afterprint',fim);window.print()}
 function relPorGrupo(val){const n=val.length;if(!n||!Object.keys(DB.grupos).length)return '';
