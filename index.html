@@ -164,7 +164,21 @@ details.old summary{cursor:pointer;color:var(--muted);font-size:.88rem;margin-bo
 .rnums b{display:block;font-size:1.3rem}
 .rnums span{font-size:.72rem;color:var(--muted)}
 .rnums4{grid-template-columns:repeat(4,1fr)}.rnums4 b{color:var(--red)}
-.rnums2{grid-template-columns:repeat(2,1fr)}.rnums2 b{color:var(--red)}
+.rnums3{grid-template-columns:repeat(3,1fr)}.rnums3 b{color:var(--red)}
+.pdfbtn{border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:9px;padding:6px 12px;font-size:.9rem;font-weight:500;white-space:nowrap}
+#relPrint{display:none}
+.pp-head{background:var(--red);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--serif)}
+.pp-head b{font-size:1.25rem}
+@media print{
+  @page{margin:10mm}
+  body>*:not(#relPrint){display:none!important}
+  #relPrint{display:block!important;font-family:var(--sans);color:var(--ink);padding-bottom:8mm}
+  #relPrint *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #relPrint .chips{display:none}
+  #relPrint .ritem,#relPrint .chart,#relPrint .rnums{break-inside:avoid}
+  #relPrint .rlist{display:block}
+  #relPrint .ritem{margin-bottom:6px;border:1px solid #bbb}
+}
 .chart{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
 .chart svg{display:block}
 @media(max-width:480px){.rnums4{grid-template-columns:repeat(2,1fr)}}
@@ -483,10 +497,12 @@ h3.rsec{font-size:.98rem;margin:20px 0 2px}
     <div class="hrow" id="relCtl">
       <div class="seg" id="relV"><button data-v="dias" class="on">Dia a dia</button><button data-v="grupos">Grupos</button></div>
       <input type="month" id="relMes" aria-label="Mês">
+      <button class="pdfbtn" id="relPdf" aria-label="Exportar para PDF">PDF</button>
     </div>
   </header>
   <main id="relMain"></main>
 </div>
+<div id="relPrint"></div>
 <div id="adm" class="hidden">
   <header class="rh">
     <button class="back" id="admBack">‹ Início</button>
@@ -602,16 +618,22 @@ function relDias(M){const E=rlEncontros().filter(e=>e.d.startsWith(RL.mes)),val=
   const cad=new Set(DB.p.map(p=>p[0])),dn=[...dist].filter(n=>cad.has(n)).length;
   const tc={MA:0,MC:0,VA:0,VC:0};val.forEach(e=>{const t=stats(e.r).t;for(const k in tc)tc[k]+=t[k]});
   const mdf=k=>val.length?String(Math.round(tc[k]/val.length*10)/10).replace('.',','):'0';
-  const best=val.reduce((a,e)=>{const n=rlTotal(e.r);return !a||n>a.n?{e,n}:a},null);
+  const pick=f=>val.filter(f).reduce((a,e)=>{const n=rlTotal(e.r);return !a||n>a.n?{e,n}:a},null);
+  const best=pick(()=>true),bc=pick(e=>e.t==='Culto'),be=pick(e=>e.t==='EBD'),dd=x=>x.d.slice(8)+'/'+x.d.slice(5,7);
   let h=`<div class="rnums"><div><b>${val.length}</b><span>encontros</span></div><div><b>${med}</b><span>média por encontro</span></div><div><b>${dn}</b><span>pessoas distintas</span></div></div>`;
   h+=`<h2 class="sec">Média por encontro</h2><div class="rnums rnums4"><div><b>${mdf('MA')}</b><span>Membros (Adultos)</span></div><div><b>${mdf('MC')}</b><span>Membros (CIAS)</span></div><div><b>${mdf('VA')}</b><span>Visitantes (Adultos)</span></div><div><b>${mdf('VC')}</b><span>Visitantes (CIAS)</span></div></div>`;
-  h+=`<h2 class="sec">Destaque do mês</h2><div class="rnums rnums2"><div><b>${best?best.n:0}</b><span>presença máxima</span></div><div><b>${best?best.e.d.slice(8)+'/'+best.e.d.slice(5,7):'–'}</b><span>melhor culto${best?': '+best.e.t:''}</span></div></div>`;
+  h+=`<h2 class="sec">Destaques do mês</h2><div class="rnums rnums3"><div><b>${best?best.n:0}</b><span>presença máxima${best?' · '+dd(best.e):''}</span></div><div><b>${bc?bc.n:'–'}</b><span>melhor culto${bc?' · '+dd(bc.e):''}</span></div><div><b>${be?be.n:'–'}</b><span>melhor EBD${be?' · '+dd(be.e):''}</span></div></div>`;
   h+=`<h2 class="sec">Evolução da presença</h2><div class="chart">${relLinha(val)}</div>`;
   h+=`<p class="note">Culto de quarta (Culto das Senhoras) aparece na lista, mas fica fora da média, dos destaques, do gráfico e das pessoas distintas.</p><div class="rlist">`;
   if(!E.length)h+='<div class="empty">Nenhuma marcação neste mês.</div>';
   E.forEach((e,i)=>{const n=rlTotal(e.r),st=stats(e.r),mt=Object.entries(st.g).filter(([L])=>L).reduce((a,[,x])=>a+x.MA+x.MC,0);
     h+=`<button class="ritem${e.qua?' qua':''}" data-i="${i}"><span class="dt">${e.d.slice(8)}/${e.d.slice(5,7)}<small>${DSEM[e.ds]}</small></span><span class="md"><b>${e.qua?'Culto das Senhoras':e.t}</b><br>${mt} membros · ${n-mt} visitantes<span class="cats">M Adultos ${st.t.MA} · M CIAS ${st.t.MC} · V Adultos ${st.t.VA} · V CIAS ${st.t.VC}</span></span><span class="n">${n}</span></button>`});
   M.innerHTML=h+'</div>';M.querySelectorAll('.ritem').forEach(b=>b.onclick=()=>{RL.pilha.push({k:'dia',e:E[+b.dataset.i]});relRender()})}
+function relPdf(){const P=$('#relPrint'),tt=document.title,sub=RL.v==='dias'?'Dia a dia':'Grupos';
+  P.innerHTML=`<div class="pp-head"><b>Relatórios · ${sub}</b><span>${rlNomeMes()}</span></div><main>${$('#relMain').innerHTML}</main>`;
+  document.title='Relatorio-PC1-'+RL.mes;
+  const fim=()=>{document.title=tt;P.innerHTML='';window.removeEventListener('afterprint',fim)};
+  window.addEventListener('afterprint',fim);window.print()}
 function relLinha(val){const pts=val.map(e=>rlTotal(e.r)),n=pts.length;if(n<2)return '<p class="note">O gráfico aparece quando houver pelo menos dois encontros no mês.</p>';
   const W=320,H=160,pl=30,pr=10,pt=12,pb=28,ym=Math.max(...pts)*1.1||1,X=i=>pl+i*(W-pl-pr)/(n-1),Y=v=>H-pb-(v/ym)*(H-pb-pt),step=Math.ceil(n/8),dm=e=>e.d.slice(8)+'/'+e.d.slice(5,7);
   const grid=[0,0.5,1].map(f=>{const v=Math.round(ym*f),y=Y(v).toFixed(1);return `<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#E5E5E5"/><text x="${pl-4}" y="${+y+3}" text-anchor="end" font-size="9" fill="#7A7A7A">${v}</text>`}).join('');
@@ -650,6 +672,7 @@ function relGrupo(M,L){$('#relT').textContent=`Grupo ${L} · ${DB.grupos[L]||''}
   M.innerHTML=h+'</div>';window.scrollTo(0,0)}
 function setupRel(){$('#openRel').onclick=relAbrir;$('#relBack').onclick=relVoltar;
   $('#relMes').onchange=e=>{RL.mes=e.target.value||today().slice(0,7);relRender()};
+  $('#relPdf').onclick=relPdf;
   $('#relV').onclick=e=>{const v=e.target.dataset.v;if(!v)return;RL.v=v;[...$('#relV').children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));relRender()}}
 
 // Administração
