@@ -165,6 +165,7 @@ details.old summary{cursor:pointer;color:var(--muted);font-size:.88rem;margin-bo
 .rnums span{font-size:.72rem;color:var(--muted)}
 .rnums4{grid-template-columns:repeat(4,1fr)}.rnums4 b{color:var(--red)}
 .rnums3{grid-template-columns:repeat(3,1fr)}.rnums3 b{color:var(--red)}
+.rnums2{grid-template-columns:repeat(2,1fr)}.rnums2 b{color:var(--red)}
 .pdfbtn{border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:9px;padding:6px 12px;font-size:.9rem;font-weight:500;white-space:nowrap}
 #relPrint{display:none}
 .pp-head{background:var(--red);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--serif)}
@@ -618,11 +619,13 @@ function relDias(M){const E=rlEncontros().filter(e=>e.d.startsWith(RL.mes)),val=
   const cad=new Set(DB.p.map(p=>p[0])),dn=[...dist].filter(n=>cad.has(n)).length;
   const tc={MA:0,MC:0,VA:0,VC:0};val.forEach(e=>{const t=stats(e.r).t;for(const k in tc)tc[k]+=t[k]});
   const mdf=k=>val.length?String(Math.round(tc[k]/val.length*10)/10).replace('.',','):'0';
-  const pick=f=>val.filter(f).reduce((a,e)=>{const n=rlTotal(e.r);return !a||n>a.n?{e,n}:a},null);
-  const best=pick(()=>true),bc=pick(e=>e.t==='Culto'),be=pick(e=>e.t==='EBD'),dd=x=>x.d.slice(8)+'/'+x.d.slice(5,7);
+  const pick=(f,min)=>val.filter(f).reduce((a,e)=>{const n=rlTotal(e.r);return !a||(min?n<a.n:n>a.n)?{e,n}:a},null);
+  const bc=pick(e=>e.t==='Culto'),mc=pick(e=>e.t==='Culto',1),be=pick(e=>e.t==='EBD'),dd=x=>x.d.slice(8)+'/'+x.d.slice(5,7);
+  const mm=f=>{const L=val.filter(f);return L.length?String(Math.round(L.reduce((a,e)=>{const t=stats(e.r).t;return a+t.MA+t.MC},0)/L.length*10)/10).replace('.',','):'–'};
   let h=`<div class="rnums"><div><b>${val.length}</b><span>encontros</span></div><div><b>${med}</b><span>média por encontro</span></div><div><b>${dn}</b><span>pessoas distintas</span></div></div>`;
   h+=`<h2 class="sec">Média por encontro</h2><div class="rnums rnums4"><div><b>${mdf('MA')}</b><span>Membros (Adultos)</span></div><div><b>${mdf('MC')}</b><span>Membros (CIAS)</span></div><div><b>${mdf('VA')}</b><span>Visitantes (Adultos)</span></div><div><b>${mdf('VC')}</b><span>Visitantes (CIAS)</span></div></div>`;
-  h+=`<h2 class="sec">Destaques do mês</h2><div class="rnums rnums3"><div><b>${best?best.n:0}</b><span>presença máxima${best?' · '+dd(best.e):''}</span></div><div><b>${bc?bc.n:'–'}</b><span>melhor culto${bc?' · '+dd(bc.e):''}</span></div><div><b>${be?be.n:'–'}</b><span>melhor EBD${be?' · '+dd(be.e):''}</span></div></div>`;
+  h+=`<h2 class="sec">Destaques do mês</h2><div class="rnums rnums3"><div><b>${bc?bc.n:'–'}</b><span>melhor culto${bc?' · '+dd(bc.e):''}</span></div><div><b>${mc?mc.n:'–'}</b><span>menor culto${mc?' · '+dd(mc.e):''}</span></div><div><b>${be?be.n:'–'}</b><span>melhor EBD${be?' · '+dd(be.e):''}</span></div></div>`;
+  h+=`<h2 class="sec">Média de membros por tipo</h2><div class="rnums rnums2"><div><b>${mm(e=>e.t==='Culto')}</b><span>cultos noturnos</span></div><div><b>${mm(e=>e.t==='EBD')}</b><span>EBD</span></div></div>`;
   h+=`<h2 class="sec">Evolução da presença</h2><div class="chart">${relLinha(val)}</div>`;
   h+=relPorGrupo(val);
   h+=`<p class="note">Culto de quarta (Culto das Senhoras) aparece na lista, mas fica fora da média, dos destaques, do gráfico e das pessoas distintas.</p><div class="rlist">`;
