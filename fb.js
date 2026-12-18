@@ -44,11 +44,12 @@ const FB={
   },
   async listagem(){try{const s=await getDoc(doc(db,'config','listagem'));return s.exists()?s.data():null}catch(e){return null}},
   // presencas/{tipo_data_escopo}
-  async presencas(escopo){const s=await getDocs(query(collection(db,'presencas'),where('escopo','==',escopo||'')));return s.docs.map(d=>d.data())},
+  // o acesso geral (escopo '') lê todas as presenças, inclusive as dos grupos A a F
+  async presencas(escopo,todos){const q=todos?collection(db,'presencas'):query(collection(db,'presencas'),where('escopo','==',escopo||''));const s=await getDocs(q);return s.docs.map(d=>d.data())},
   async presenca(id){const s=await getDoc(doc(db,'presencas',id));return s.exists()?s.data():null},
   salvarPresenca(id,d){return setDoc(doc(db,'presencas',id),d)},
   // ao vivo: avisa sempre que alguém grava presença no escopo (inclusive em outro aparelho)
-  ouvirPresencas(escopo,cb){return onSnapshot(query(collection(db,'presencas'),where('escopo','==',escopo||'')),s=>cb(s.docs.map(d=>d.data())),e=>console.warn('presenças ao vivo',e))},
+  ouvirPresencas(escopo,cb){const q=escopo?query(collection(db,'presencas'),where('escopo','==',escopo)):collection(db,'presencas');return onSnapshot(q,s=>cb(s.docs.map(d=>d.data())),e=>console.warn('presenças ao vivo',e))},
   async acessos(){const s=await getDocs(collection(db,'acesso'));return s.docs.map(d=>Object.assign({email:d.id},d.data()))},
   salvarAcesso(email,d){return setDoc(doc(db,'acesso',em(email)),d)},
   removerAcesso(email){return deleteDoc(doc(db,'acesso',em(email)))},
