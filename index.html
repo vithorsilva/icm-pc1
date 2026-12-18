@@ -189,6 +189,11 @@ details.old summary{cursor:pointer;color:var(--muted);font-size:.88rem;margin-bo
 .ritem .cats{display:block;font-size:.75rem;margin-top:2px}
 td.fq-on{background:var(--red);color:#fff;font-weight:600;text-align:center}
 td.fq-off{background:#fff;color:#999;text-align:center}
+table.fqt{font-size:.78rem}
+table.fqt th,table.fqt td{padding:6px 3px}
+table.fqt th:first-child,table.fqt td:first-child{white-space:normal;min-width:120px;line-height:1.25}
+table.fqt th{white-space:nowrap}
+table.fqt td.fq-on,table.fqt td.fq-off{width:30px;padding:6px 0;font-size:.82rem}
 #rel tbody tr.cl{cursor:pointer}
 #rel tbody tr.cl td:first-child{color:var(--red);font-weight:600}
 .mlist .mr{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--alt);font-size:.88rem}
@@ -710,7 +715,7 @@ function relFreq(M){const {n,rows,keys}=rlFreq(),pc=q=>n?Math.round(q/n*100)+'%'
   if(gs.length>1)h+=`<div class="chips" id="relGf"><button class="chip${RL.g?'':' on'}" data-g="">Todos os grupos</button>${gs.map(L=>`<button class="chip${RL.g===L?' on':''}" data-g="${L}">Grupo ${L}</button>`).join('')}</div>`;
   const com=rows.filter(r=>r.q).length;
   h+=`<p class="note">${rlNomeMes()} · ${n} encontro${n===1?'':'s'}${RL.qua?'':' (sem o culto de quarta)'} · ${rows.length} pessoas, ${com} com ao menos uma presença.</p>`;
-  h+='<div class="tbl"><table><thead><tr><th>Nome</th><th>Tipo</th><th>Grupo</th><th>Presenças</th><th>%</th><th>Última</th>'+keys.map(k=>`<th>${k}</th>`).join('')+'</tr></thead><tbody>';
+  h+='<div class="tbl"><table class="fqt"><thead><tr><th>Nome</th><th>Tipo</th><th>Grupo</th><th>Presenças</th><th>%</th><th>Última</th>'+keys.map(k=>`<th>${k}</th>`).join('')+'</tr></thead><tbody>';
   rows.forEach(r=>{h+=`<tr${r.q?'':' class="zero"'}><td>${escH(r.nome)}</td><td>${r.sit==='V'?'Visitante':'Membro'}</td><td>${r.g?`<span class="gdot" style="background:${GC[r.g]||'#999'}"></span>${r.g}`:''}</td><td><b>${r.q}</b>/${n}</td><td>${pc(r.q)}</td><td>${r.u?fmt(r.u):'–'}</td>${keys.map(k=>r.k[k]?`<td class=fq-on>${r.k[k]}</td>`:'<td class=fq-off>0</td>').join('')}</tr>`});
   h+='</tbody></table></div><p class="note">% = presenças da pessoa dividido pelos encontros do período. Para baixar em planilha, use o botão abaixo; para PDF, “Exportar PDF” no topo.</p><div class="actions mt" style="grid-template-columns:1fr"><button class="btn ghost" id="relFcsv">Baixar planilha (CSV)</button></div>';
   M.innerHTML=h;
