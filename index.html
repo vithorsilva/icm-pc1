@@ -179,6 +179,9 @@ details.old summary{cursor:pointer;color:var(--muted);font-size:.88rem;margin-bo
   #relPrint .ritem,#relPrint .chart,#relPrint .rnums{break-inside:avoid}
   #relPrint .rlist{display:block}
   #relPrint .ritem{margin-bottom:6px;border:1px solid #bbb}
+  #relPrint.land{page:freq}
+  @page freq{size:A4 landscape;margin:10mm}
+  #relPrint .chips,#relPrint .actions{display:none!important}
 }
 .chart{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
 .chart svg{display:block}
@@ -615,7 +618,7 @@ $('#gIn').onclick=async()=>{$('#err').textContent='';try{await (await fbReady).e
 fbReady.then(F=>F.onUser(u=>{if(u&&!DB)fbEntrar(u)}));
 
 // ---- Relatórios (a partir das presenças gravadas: banco + aparelho) ----
-const RL={v:'dias',mes:'',per:1,qua:false,g:'',pilha:[]};
+const RL={v:'dias',mes:'',per:1,qua:false,g:'',tp:'',pilha:[]};
 const DSEM=['dom','seg','ter','qua','qui','sex','sáb'];
 function rlEncontros(){const pre=`pc1:rec:${SC()||'geral'}:`,out=[];
   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(pre))continue;const [,,,t,d]=k.split(':');
@@ -651,6 +654,7 @@ function relDias(M){const E=rlEncontros().filter(e=>e.d.startsWith(RL.mes)),val=
   M.innerHTML=h+'</div>';M.querySelectorAll('.ritem').forEach(b=>b.onclick=()=>{RL.pilha.push({k:'dia',e:E[+b.dataset.i]});relRender()})}
 function relPdf(){const P=$('#relPrint'),tt=document.title,top=RL.pilha[RL.pilha.length-1];
   const titulo=top?$('#relT').textContent:'Relatórios · '+(RL.v==='dias'?'Dia a dia':RL.v==='freq'?'Frequência':'Grupos');
+  P.className=RL.v==='freq'&&!top?'land':'';
   P.innerHTML=`<div class="pp-head"><b>${escH(titulo)}</b><span>${rlNomeMes()}</span></div><main>${$('#relMain').innerHTML}</main>`;
   document.title=top?(top.k==='dia'?'Culto-'+top.e.d:'Grupo-'+top.g)+'-PC1':'Relatorio-PC1-'+RL.mes;
   const fim=()=>{document.title=tt;P.innerHTML='';window.removeEventListener('afterprint',fim)};
@@ -690,24 +694,28 @@ function relGrupos(M){const {E,c}=rlDados(),n=E.length;
   M.querySelector('#relPer').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q)RL.qua=!RL.qua;else RL.per=+b.dataset.p;relRender()};
   M.querySelectorAll('tr.cl').forEach(r=>r.onclick=()=>{RL.pilha.push({k:'grupo',g:r.dataset.g});relRender()})}
 // Frequência: cada pessoa com quantidade de presenças, % sobre os encontros do período e última presença
-function rlFreq(){const {E,c}=rlDados(),n=E.length,ult={};E.forEach(e=>(e.r.p||[]).forEach(x=>{ult[x]=e.d}));
-  const rows=DB.p.filter(p=>!RL.g||p[1]===RL.g).map(p=>({nome:p[0],g:p[1],cat:p[2],sit:p[3],q:c[p[0]]||0,u:ult[p[0]]||''}))
+function rlFreq(){const {E,c}=rlDados(),n=E.length,ult={},wd={};E.forEach(e=>(e.r.p||[]).forEach(x=>{ult[x]=e.d;(wd[x]=wd[x]||[0,0,0,0,0,0,0])[e.ds]++}));
+  const rows=DB.p.filter(p=>(!RL.g||p[1]===RL.g)&&(!RL.tp||(RL.tp==='V')===(p[3]==='V'))).map(p=>({nome:p[0],g:p[1],cat:p[2],sit:p[3],q:c[p[0]]||0,u:ult[p[0]]||'',wd:wd[p[0]]||[0,0,0,0,0,0,0]}))
     .sort((a,b)=>b.q-a.q||a.nome.localeCompare(b.nome,'pt'));
   return {n,rows}}
+function miniSem(v){const ORD=[1,2,3,4,5,6,0],LAB=['seg','ter','qua','qui','sex','sáb','dom'],W=140,H=40,bw=14,max=Math.max(...v,1);
+  return `<svg class="msem" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${ORD.map((d,k)=>LAB[k]+' '+v[d]).join(', ')}">${ORD.map((d,k)=>{const x=v[d],h=Math.round(x/max*18),X=k*(bw+6)+2;return `<rect x="${X}" y="${H-12-h}" width="${bw}" height="${h}" rx="2" fill="${x?'#C1272D':'#E4E4E4'}"/>${x?`<text x="${X+bw/2}" y="${H-14-h}" text-anchor="middle" font-size="8" fill="#1A1A1A">${x}</text>`:''}<text x="${X+bw/2}" y="${H-2}" text-anchor="middle" font-size="7" fill="#6B6B6B">${LAB[k]}</text>`}).join('')}</svg>`}
 function relFreq(M){const {n,rows}=rlFreq(),pc=q=>n?Math.round(q/n*100)+'%':'–',gs=Object.keys(DB.grupos);
   let h=`<div class="chips" id="relPer">${[[1,'Mês'],[3,'3 meses'],[6,'6 meses'],[12,'12 meses']].map(([v,t])=>`<button class="chip${RL.per===v?' on':''}" data-p="${v}">${t}</button>`).join('')}<button class="chip${RL.qua?' on':''}" data-q="1">Incluir quarta</button></div>`;
+  h+=`<div class="chips" id="relTf"><button class="chip${RL.tp?'':' on'}" data-t="">Todos</button><button class="chip${RL.tp==='M'?' on':''}" data-t="M">Membros</button><button class="chip${RL.tp==='V'?' on':''}" data-t="V">Visitantes</button></div>`;
   if(gs.length>1)h+=`<div class="chips" id="relGf"><button class="chip${RL.g?'':' on'}" data-g="">Todos os grupos</button>${gs.map(L=>`<button class="chip${RL.g===L?' on':''}" data-g="${L}">Grupo ${L}</button>`).join('')}</div>`;
   const com=rows.filter(r=>r.q).length;
   h+=`<p class="note">${rlNomeMes()} · ${n} encontro${n===1?'':'s'}${RL.qua?'':' (sem o culto de quarta)'} · ${rows.length} pessoas, ${com} com ao menos uma presença.</p>`;
-  h+='<div class="tbl"><table><thead><tr><th>Nome</th><th>Grupo</th><th>Presenças</th><th>%</th><th>Última</th></tr></thead><tbody>';
-  rows.forEach(r=>{h+=`<tr${r.q?'':' class="zero"'}><td>${escH(r.nome)}${r.sit==='V'?' <span class="note" style="margin:0">· visitante</span>':''}</td><td>${r.g?`<span class="gdot" style="background:${GC[r.g]||'#999'}"></span>${r.g}`:''}</td><td><b>${r.q}</b>/${n}</td><td>${pc(r.q)}</td><td>${r.u?fmt(r.u):'–'}</td></tr>`});
+  h+='<div class="tbl"><table><thead><tr><th>Nome</th><th>Tipo</th><th>Grupo</th><th>Presenças</th><th>%</th><th>Última</th><th>Dia da semana</th></tr></thead><tbody>';
+  rows.forEach(r=>{h+=`<tr${r.q?'':' class="zero"'}><td>${escH(r.nome)}</td><td>${r.sit==='V'?'Visitante':'Membro'}</td><td>${r.g?`<span class="gdot" style="background:${GC[r.g]||'#999'}"></span>${r.g}`:''}</td><td><b>${r.q}</b>/${n}</td><td>${pc(r.q)}</td><td>${r.u?fmt(r.u):'–'}</td><td>${miniSem(r.wd)}</td></tr>`});
   h+='</tbody></table></div><p class="note">% = presenças da pessoa dividido pelos encontros do período. Para baixar em planilha, use o botão abaixo; para PDF, “Exportar PDF” no topo.</p><div class="actions mt" style="grid-template-columns:1fr"><button class="btn ghost" id="relFcsv">Baixar planilha (CSV)</button></div>';
   M.innerHTML=h;
   M.querySelector('#relPer').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q)RL.qua=!RL.qua;else RL.per=+b.dataset.p;relRender()};
+  M.querySelector('#relTf').onclick=e=>{const b=e.target.closest('button');if(!b)return;RL.tp=b.dataset.t;relRender()};
   const gf=M.querySelector('#relGf');if(gf)gf.onclick=e=>{const b=e.target.closest('button');if(!b)return;RL.g=b.dataset.g;relRender()};
   M.querySelector('#relFcsv').onclick=()=>{const {n,rows}=rlFreq(),q=x=>`"${String(x).replace(/"/g,'""')}"`,{de,ate}=rlPeriodo();
-    const L=[['nome','grupo','categoria','situacao','presencas','encontros','percentual','ultima_presenca']];
-    rows.forEach(r=>L.push([r.nome,r.g,r.cat==='C'?'CIAS':'Adulto',r.sit==='V'?'Visitante':'Membro',r.q,n,n?Math.round(r.q/n*1000)/10:'',r.u?fmt(r.u):'']));
+    const L=[['nome','grupo','categoria','situacao','presencas','encontros','percentual','ultima_presenca','seg','ter','qua','qui','sex','sab','dom']];
+    rows.forEach(r=>L.push([r.nome,r.g,r.cat==='C'?'CIAS':'Adulto',r.sit==='V'?'Visitante':'Membro',r.q,n,n?Math.round(r.q/n*1000)/10:'',r.u?fmt(r.u):'',...[1,2,3,4,5,6,0].map(i=>r.wd[i])]));
     lvBaixar(new Blob(['\ufeff'+L.map(r=>r.map(q).join(';')).join('\n')],{type:'text/csv;charset=utf-8'}),`frequencia-${de}-a-${ate}.csv`)}}
 function relGrupo(M,L){$('#relT').textContent=`Grupo ${L} · ${DB.grupos[L]||''}`;const {E,c}=rlDados(),n=E.length,ms=DB.p.filter(p=>p[1]===L);
   const ult={};E.forEach(e=>(e.r.p||[]).forEach(x=>{ult[x]=e.d}));
