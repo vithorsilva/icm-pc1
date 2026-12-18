@@ -179,8 +179,12 @@ details.old summary{cursor:pointer;color:var(--muted);font-size:.88rem;margin-bo
   #relPrint .ritem,#relPrint .chart,#relPrint .rnums{break-inside:avoid}
   #relPrint .rlist{display:block}
   #relPrint .ritem{margin-bottom:6px;border:1px solid #bbb}
-  #relPrint.land{page:freq}
-  @page freq{size:A4 landscape;margin:10mm}
+  #relPrint table.fqt{font-size:8pt}
+  #relPrint table.fqt th,#relPrint table.fqt td{padding:3px 2px}
+  #relPrint table.fqt td.fq-on,#relPrint table.fqt td.fq-off{width:auto;padding:3px 0;font-size:8pt}
+  #relPrint table.fqt th:first-child,#relPrint table.fqt td:first-child{min-width:0}
+  #relPrint table thead{display:table-header-group}
+  #relPrint table tr{break-inside:avoid}
   #relPrint .chips,#relPrint .actions{display:none!important}
 }
 .chart{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
@@ -661,7 +665,6 @@ function relDias(M){const E=rlEncontros().filter(e=>e.d.startsWith(RL.mes)),val=
   M.innerHTML=h+'</div>';M.querySelectorAll('.ritem').forEach(b=>b.onclick=()=>{RL.pilha.push({k:'dia',e:E[+b.dataset.i]});relRender()})}
 function relPdf(){const P=$('#relPrint'),tt=document.title,top=RL.pilha[RL.pilha.length-1];
   const titulo=top?$('#relT').textContent:'Relatórios · '+(RL.v==='dias'?'Dia a dia':RL.v==='freq'?'Frequência':'Grupos');
-  P.className=RL.v==='freq'&&!top?'land':'';
   P.innerHTML=`<div class="pp-head"><b>${escH(titulo)}</b><span>${rlNomeMes()}</span></div><main>${$('#relMain').innerHTML}</main>`;
   document.title=top?(top.k==='dia'?'Culto-'+top.e.d:'Grupo-'+top.g)+'-PC1':'Relatorio-PC1-'+RL.mes;
   const fim=()=>{document.title=tt;P.innerHTML='';window.removeEventListener('afterprint',fim)};
