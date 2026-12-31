@@ -122,6 +122,11 @@ tr.tot td{font-weight:600;border-top:2px solid var(--red)}
 .danger{background:none;border:1.5px solid var(--red);color:var(--red);width:100%;margin-top:22px}
 footer{background:var(--foot);color:#bbb;font-size:.75rem;padding:14px 16px calc(14px + env(safe-area-inset-bottom));text-align:center}
 footer button{background:none;border:0;color:#fff;text-decoration:underline;font-size:.75rem}
+.regrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0 2px}
+.reg{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:8px;padding:11px 18px;font-weight:700;font-size:1rem}
+.reg .dsk{flex:none}
+.reg:disabled{opacity:.6}
+.regs{font-size:.8rem;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:20px;font-size:.9rem;z-index:30}
 .tool+.tool{margin-top:12px}
 .tool.rv{border-left-color:var(--ink)}
@@ -159,6 +164,41 @@ details.old summary{cursor:pointer;color:var(--muted);font-size:.88rem;margin-bo
 .rnums div{background:var(--alt);border-radius:10px;padding:10px;text-align:center}
 .rnums b{display:block;font-size:1.3rem}
 .rnums span{font-size:.72rem;color:var(--muted)}
+.rnums4{grid-template-columns:repeat(4,1fr)}.rnums4 b{color:var(--red)}
+.rnums3{grid-template-columns:repeat(3,1fr)}.rnums3 b{color:var(--red)}
+.rnums2{grid-template-columns:repeat(2,1fr)}.rnums2 b{color:var(--red)}
+.pdfbtn{border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:9px;padding:6px 12px;font-size:.9rem;font-weight:500;white-space:nowrap}
+#relPrint{display:none}
+.pp-head{background:var(--red);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--serif)}
+.pp-head b{font-size:1.25rem}
+@media print{
+  @page{margin:10mm}
+  body>*:not(#relPrint){display:none!important}
+  #relPrint{display:block!important;font-family:var(--sans);color:var(--ink);padding-bottom:8mm}
+  #relPrint *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #relPrint .chips{display:none}
+  #relPrint .ritem,#relPrint .chart,#relPrint .rnums{break-inside:avoid}
+  #relPrint .rlist{display:block}
+  #relPrint .ritem{margin-bottom:6px;border:1px solid #bbb}
+  #relPrint table.fqt{font-size:8pt}
+  #relPrint table.fqt th,#relPrint table.fqt td{padding:3px 2px}
+  #relPrint table.fqt td.fq-on,#relPrint table.fqt td.fq-off{width:auto;padding:3px 0;font-size:8pt}
+  #relPrint table.fqt th:first-child,#relPrint table.fqt td:first-child{min-width:0}
+  #relPrint table thead{display:table-header-group}
+  #relPrint table tr{break-inside:avoid}
+  #relPrint .chips,#relPrint .actions{display:none!important}
+}
+.chart{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
+.chart svg{display:block}
+@media(max-width:480px){.rnums4{grid-template-columns:repeat(2,1fr)}}
+.ritem .cats{display:block;font-size:.75rem;margin-top:2px}
+td.fq-on{background:var(--red);color:#fff;font-weight:600;text-align:center}
+td.fq-off{background:#fff;color:#999;text-align:center}
+table.fqt{font-size:.78rem}
+table.fqt th,table.fqt td{padding:6px 3px}
+table.fqt th:first-child,table.fqt td:first-child{white-space:normal;min-width:120px;line-height:1.25}
+table.fqt th{white-space:nowrap}
+table.fqt td.fq-on,table.fqt td.fq-off{width:30px;padding:6px 0;font-size:.82rem}
 #rel tbody tr.cl{cursor:pointer}
 #rel tbody tr.cl td:first-child{color:var(--red);font-weight:600}
 .mlist .mr{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--alt);font-size:.88rem}
@@ -167,6 +207,7 @@ details.old summary{cursor:pointer;color:var(--muted);font-size:.88rem;margin-bo
 .mlist .mr .bar2 i{display:block;height:100%;background:var(--red)}
 .mlist .mr .q{min-width:44px;text-align:right;font-weight:600}
 .mlist .mr.zero{color:var(--muted)}
+.tbl tr.zero td{color:var(--muted)}
 /* revisão */
 .rh h1{font-family:var(--serif);font-size:1.6rem;margin:2px 0 2px;line-height:1.15}
 .rh p{margin:0;font-size:.88rem;opacity:.92}
@@ -207,7 +248,7 @@ h3.rsec{font-size:.98rem;margin:20px 0 2px}
 .lrow .add{flex:none;width:34px;height:34px;border-radius:8px;border:0;background:var(--ink);color:#fff;font-size:1.2rem;font-weight:600}
 .lrow.in .add{background:var(--alt);color:var(--muted)}
 .sel{counter-reset:s;margin-bottom:6px}
-.sitem{display:flex;align-items:center;gap:8px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.sitem{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 4px;border-bottom:1px solid var(--line)}
 .sitem .ord{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:600}
 .sitem .tt{flex:1;min-width:0;line-height:1.3;font-weight:500}
 .sitem .tt small{display:block;font-size:.75rem;color:var(--muted);font-weight:400}
@@ -216,6 +257,21 @@ h3.rsec{font-size:.98rem;margin:20px 0 2px}
 .sitem .mv button{width:32px;height:32px;border-radius:8px;border:0;background:var(--alt);font-weight:600}
 .sitem .mv button.x{background:#FBEFEF;color:var(--red)}
 .addav{width:100%;text-align:left;background:#fff;border:1.5px dashed var(--red);color:var(--red);border-radius:10px;padding:11px 14px;font-weight:600;margin-top:10px}
+.sitem .mv button.cmb{background:#FBEFEF;color:var(--red);display:grid;place-items:center}
+.sitem .cmt{flex-basis:100%;order:9;font-size:.8rem;color:#5a4a00;background:#FFF8DC;border-radius:6px;padding:5px 8px;margin-top:4px;font-weight:400}
+.sitem .cmbox{flex-basis:100%;order:10;display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.sitem .cmbox textarea{width:100%;min-height:58px;border:1.5px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.9rem}
+.sitem .cmbox .cmbtns{display:flex;gap:8px;justify-content:flex-end}
+.sitem .cmbox button{border:0;border-radius:8px;padding:8px 14px;font-weight:600;font-size:.85rem;background:var(--alt)}
+.sitem .cmbox button.ok{background:var(--red);color:#fff}
+.sitem .mv button.def{width:auto;padding:0 10px;background:var(--red);color:#fff;font-size:.8rem}
+.rpf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.rpf label{font-size:.78rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+#lvRelCard input[type=date]{margin:0;background:var(--alt);border:1.5px solid var(--line);width:100%;box-sizing:border-box}
+#lvRprev{margin-top:8px}
+.lrt{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:8px}
+.lrt th,.lrt td{border-bottom:1px solid #ccc;padding:5px 6px;text-align:left;vertical-align:top}
+.lrt .n{text-align:right}
 .cfg{display:flex;align-items:center;gap:10px;font-size:.9rem;margin:8px 0}
 .cfg input{width:70px;padding:8px;border:1.5px solid var(--line);border-radius:8px;text-align:center}
 .cfg input.url{flex:1;width:auto;text-align:left;font-size:.85rem}
@@ -261,13 +317,6 @@ h3.rsec{font-size:.98rem;margin:20px 0 2px}
   <div class="org">Igreja Cristã Maranata · Praia da Costa I</div>
   <button class="btn primary gbtn" id="gIn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Entrar com Google</button>
   <div id="err" role="alert"></div>
-  <details class="old" id="oldLogin">
-    <summary>Entrar com senha (enquanto o banco é preparado)</summary>
-    <label for="pw">Senha de acesso</label>
-    <input id="pw" type="password" autocomplete="current-password" enterkeyhint="go">
-    <label class="chk"><input type="checkbox" id="rem" checked> Lembrar neste aparelho</label>
-    <button class="btn ghost" id="go" style="width:100%">Entrar com senha</button>
-  </details>
   <div class="lockalt">
     <p>Louvor do culto, sem senha</p>
     <div class="row2"><button class="btn ghost" id="lockLouv">Montar lista</button><button class="btn ghost" id="lockCat">Partituras</button></div>
@@ -302,6 +351,10 @@ h3.rsec{font-size:.98rem;margin:20px 0 2px}
       <h2>Catálogo e partituras</h2>
       <p>Busque qualquer louvor por número, nome, tom ou tema e abra a partitura, a cifra ou o ensaio.</p>
     </button>
+    <button class="tool" id="openAfin">
+      <h2>Afinadores</h2>
+      <p>Afinação dos instrumentos da igreja, direto no celular.</p>
+    </button>
     <button class="tool adm hidden" id="openAdm">
       <h2>Administração</h2>
       <p>Importe a listagem do mês e libere o acesso dos líderes.</p>
@@ -319,6 +372,7 @@ h3.rsec{font-size:.98rem;margin:20px 0 2px}
       <input type="date" id="data" aria-label="Data">
     </div>
     <div class="count"><b id="tot">0</b><span id="totl">presentes</span></div>
+    <div class="regrow"><button class="reg" id="reg"><svg class="dsk" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l3 3v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h7V3"/><rect x="7" y="13" width="10" height="8" rx=".5"/></svg><span>Registrar dados</span></button><span class="regs" id="regS"></span></div>
     <div class="split" id="split"></div>
   </header>
   <nav id="tabs"><button data-v="marcar" class="on">Marcar</button><button data-v="resumo">Resumo</button></nav>
@@ -356,6 +410,19 @@ h3.rsec{font-size:.98rem;margin:20px 0 2px}
     </section>
   </main>
 </div>
+<div id="afin" class="hidden">
+  <header class="rh">
+    <button class="back" id="afinBack">‹ Início</button>
+    <h1>Afinadores</h1>
+    <p>Escolha o instrumento.</p>
+  </header>
+  <main>
+    <a class="tool" href="afinador-bateria/" style="color:inherit;text-decoration:none">
+      <h2>Bateria</h2>
+      <p>Mede a frequência de cada peça pelo microfone e mostra a nota e o quanto falta para afinar.</p>
+    </a>
+  </main>
+</div>
 <div id="rev" class="hidden">
   <header class="rh">
     <button class="back" id="revBack">‹ Início</button>
@@ -385,6 +452,7 @@ h3.rsec{font-size:.98rem;margin:20px 0 2px}
       <h2 class="sec" style="margin-top:6px">Lista deste culto</h2>
       <div class="sel" id="lvSel"></div>
       <input class="search" id="lvQ" type="search" placeholder="Buscar por número ou nome do louvor" autocomplete="off" style="margin-top:8px">
+      <div class="actions" style="grid-template-columns:1fr 1fr;margin-top:8px"><button class="btn ghost" id="lvPreg" type="button">+ Pregação</button><button class="btn ghost" id="lvCri" type="button">+ Crianças</button></div>
       <div id="lvAv"></div>
       <div id="lvRes"></div>
       <button class="btn primary fim" id="lvFim">Concluir e enviar</button>
@@ -405,6 +473,14 @@ h3.rsec{font-size:.98rem;margin:20px 0 2px}
     <section id="lv-anal" class="hidden">
       <div class="filt" id="lvPer"><button class="chip" data-p="30">30 dias</button><button class="chip on" data-p="90">90 dias</button><button class="chip" data-p="365">12 meses</button><button class="chip" data-p="0">Tudo</button></div>
       <div class="nums" id="lvNums"></div>
+      <div class="card" id="lvRelCard">
+        <h3>Relatório de louvores</h3><p class="d">Louvores entoados no período. Pregação e Crianças ainda sem louvor definido não entram na contagem.</p>
+        <div class="rpf"><label>De<input type="date" id="lvRde"></label><label>Até<input type="date" id="lvRate"></label></div>
+        <div class="filt" id="lvRtipo"><button class="chip on" data-t="">Todos</button><button class="chip" data-t="Culto">Culto</button><button class="chip" data-t="EBD">EBD</button></div>
+        <div class="filt" id="lvRcm"><button class="chip on" data-c="">Todos os louvores</button><button class="chip" data-c="1">Só com comentário para ensaio</button></div>
+        <div id="lvRprev"></div>
+        <div class="actions mt"><button class="btn ghost" id="lvRcsv">Baixar CSV</button><button class="btn ghost" id="lvRpdf">PDF / Imprimir</button></div>
+      </div>
       <h3 class="rsec">Mais cantados</h3><p class="d">Quantas vezes cada louvor entrou nas listas do período.</p>
       <div class="bars" id="lvRank"></div>
       <h3 class="rsec">Repetidos em menos de <span class="lvX"></span> dias</h3><p class="d">Vezes em que o louvor voltou antes do intervalo mínimo.</p>
@@ -419,9 +495,8 @@ h3.rsec{font-size:.98rem;margin:20px 0 2px}
         <div class="actions mt" style="grid-template-columns:1fr"><button class="btn primary" id="lvColImp">Importar para a coletânea</button></div>
       </div>
       <div class="card">
-        <h3>Planilha compartilhada</h3><p class="d">Com o endereço da planilha, o histórico fica igual em todos os celulares. Sem ele, fica só neste aparelho.</p>
-        <div class="cfg"><input class="url" id="lvUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec"></div>
-        <div class="actions"><button class="btn ghost" id="lvUrlSave">Salvar</button><button class="btn primary" id="lvSyncNow">Sincronizar agora</button></div>
+        <h3>Banco de louvores</h3><p class="d">Catálogo e listas ficam no banco de dados do app, iguais em todos os celulares. Use “Atualizar agora” para baixar a coletânea mais recente.</p>
+        <div class="actions"><button class="btn primary" id="lvSyncNow">Atualizar agora</button></div>
       </div>
       <div class="card">
         <h3>Cópia de segurança</h3><p class="d">Baixe o histórico em planilha (CSV) ou leve para outro aparelho.</p>
@@ -453,12 +528,14 @@ h3.rsec{font-size:.98rem;margin:20px 0 2px}
     <button class="back" id="relBack">‹ Início</button>
     <h1 id="relT">Relatórios</h1>
     <div class="hrow" id="relCtl">
-      <div class="seg" id="relV"><button data-v="dias" class="on">Dia a dia</button><button data-v="grupos">Grupos</button></div>
+      <div class="seg" id="relV"><button data-v="dias" class="on">Dia a dia</button><button data-v="grupos">Grupos</button><button data-v="freq">Frequência</button></div>
       <input type="month" id="relMes" aria-label="Mês">
     </div>
+    <div class="hrow" id="relPdfRow"><button class="pdfbtn" id="relPdf" aria-label="Exportar para PDF">Exportar PDF</button></div>
   </header>
   <main id="relMain"></main>
 </div>
+<div id="relPrint"></div>
 <div id="adm" class="hidden">
   <header class="rh">
     <button class="back" id="admBack">‹ Início</button>
@@ -474,6 +551,13 @@ h3.rsec{font-size:.98rem;margin:20px 0 2px}
       <div class="actions mt hidden" id="admGo" style="grid-template-columns:1fr"><button class="btn primary" id="admGravar">Gravar no banco</button></div>
     </div>
     <div class="card">
+      <h3>Coletânea de louvores</h3>
+      <p class="d">Escolha o arquivo <b>louvores-banco-2027.json</b>. Ele substitui o catálogo (coletânea, avulsos e CIAs), com os links de letra e cifra, partitura e ensaio, e acrescenta as listas de culto que vierem nele. As listas já gravadas no banco são mantidas.</p>
+      <input type="file" id="admLouv" accept=".json,application/json" style="margin-top:8px;max-width:100%">
+      <div id="admLouvPrev"></div>
+      <div class="actions mt hidden" id="admLouvGo" style="grid-template-columns:1fr"><button class="btn primary" id="admLouvGravar">Gravar louvores no banco</button></div>
+    </div>
+    <div class="card">
       <h3>Quem tem acesso</h3>
       <p class="d">Cada pessoa entra com a própria conta Google. O líder vê só o seu grupo; o acesso geral vê todos.</p>
       <div class="adml" id="admLista"></div>
@@ -486,41 +570,21 @@ h3.rsec{font-size:.98rem;margin:20px 0 2px}
     </div>
   </main>
 </div>
-<footer id="foot" class="hidden">App Gestão PC1 · <span id="footRef">listagem de 01/11/2026</span> · versão 2026.12.15 · <button id="out">Sair</button></footer>
+<footer id="foot" class="hidden">App Gestão PC1 · <span id="footRef">listagem de 01/11/2026</span> · versão 2026.12.32 · <button id="out">Sair</button></footer>
 
 <script>
-const BL={"s": "f+tmGNaCj8RLIDOH6EjM9Q==", "n": 310000, "b": [{"i": "VXbDb6hYbPjyXmCK", "c": "ZJiSROSzsn5cVK1rvpbCu+hluf8apOIPPjeraGB7fn2HvdaqWp4VbO5alYH6j+lkLYHORm1j2n546aogNDDiQb+z01lT2lWqbbZviHB2CBcQFq8p6pgkLngDOPCWHb7YYnG9+Pghn3gwlS2rJZWMCIFME62KfOaZk/bOz5Gt1bJkltxsh76hL2AKJNSziwAKwyceIAdvCwl0qz3Jw+uDNAkuOLspTCAw2St46vbKX91iaxjdhSrtqm1G7rX9qpQVZIOUo+Z0e/0QmqD6SYpvbwazv5hmYWGk7CuginJSl/fCEACk51VY0k/dJRozVInd3nUYChIl8jnsO+t7vFOye3M4xjpuzxcxJbSFaWCuBtCXCNz4vvV1KzWslOTG7U6IGRxOTKso2vPw8S7ukMgEPmq6+Myr4z6ocyHQYYZEdRjbtBDaslL6FZcEWg0q4y32sDlDO3r1Ft/mbQ3TwYK24L51voiIRzYAW/isXW6JI/uzcOLbcJwZQRWYXHNkHgE3icIisesRWLD6EGHjeF97ICIBWo+0sYXq/mzTSgWqhnCvUPvWJIkKWCCLJ/5JqXPZkRj+tTPorflXas2iX9VG0sfhpeJiU71+D+kp4RJ/cah2lti4JE+v1Ww4BNlttBjJcvPaDRqwHpxvjoIuCITXsSGtYFsoiJDTyxjnmJ63bagr2EP3KI1RFTBnQc8/yEm+zBWD0ogiCZnf8BpwJhVmW1AuG7ELhbOhqGuxo2UQNEo2MSei501EDpHpCyealgoW4Ehh6hYiWjV8mNtGK6ghGNM4s+2wHlI15iijQjWs7zQiIBR7GuJJlRlU5e+63bvrl67pj4jFdRW06Na4yJYUuHE/A8v52VA68uPtY4DSVoUZSYrmWQzk97KKvFMW+2arUFK/4KyYbbXuvBM3uuWaUgDkBqGLonmUKb+/+bNOtS/QLIgEuHE5/2BHRl/0PbuCPIetevunF6FwCPY0jlQ1xcsLUrEYTwAaZ+9XAjnwxPHtyUcKD2iyxJcLTqbwKeIkoVJ1coR1aSeOWwXIAnA12T6rRl1ZGgklS5gSiTzS"}, {"i": "wQ1ukNKUwGVBvR1o", "c": "nGv6HHiOLKXl0D3bphtZSif1VwA0flwvistzqW+SikpOlOImpAY8HZ7yB8YVHyYtg8JFpwAHWTg45PENmrjYaBR+yVyKRZrEyAM6G+M/3CIJ5Jx8nxMwOWDsH2D7dJdDIDSBpnuU0p3ZgmTZ2pis7jYREDKXt2PA2VTTsjXiEFZj1h5vnRIesPoEfQl97gBbA0ac0z0VrJp44ofx5fYY26PF/lWafDsuOeolRefFTy6QjeklHSP2oj9expDsaUhoqOvzU43N6wnUlRH4Iz54dtbEpukAP/0Iez8X286sZ1VuTl4uGqySJ7D9duYMzf/zjozfeCtRm5gOlGS0rxriLR2+m8Q6KPysV+BGsvxVb6TnOa4IvJBUhkRX/xYOewsfu86hz+80UF+Jww4FRLavJQHXMS3IW91JcseU+Yv850UMCVT85moiccPaM1GVv+/6HBhin94oViM2IPgd0KYkrNLVNu3kx+HjGcKoKfXtqdspmiC6+pAMKuf+/NEKK07/CGB52x9HJYXudbbpgtcQXHp/+xfxF4G5MonZzPVKCshb4/gILp0tjvw77lcqxCjePYqjLio53ATFjP164hAMGqtADFzS8bE5nQNWXiH9aQdWybDIQkT21Nqli6Fbto5Q5+Di7CHKnO2mZxFxDKV2QrzvXxjwevCY12BFXgqd54SweBgupUUSA5C80HmX7QiDUZygt1gdBUA8k1YqwjFiZp5PBMlSDXzfh+p400od0Nq+nogXuTXysrpIAGfLW9mS9iaK29oBu/Oe6DXAOCyd/zahX8WeYmWQK9TFhZhlaQKCrcaZADHCnBpYo8QFGiWBCt6aKKvIMvuAdUQ0fhqR/cxC3KYJ9rH9McjoPAzFm7xxbmC7JU5mP2LZU+xmoYLo/5NQsFVcx12l3FBP1hMne4hhSWy8SMSQe34/vgo4USeocISXu/MXtF2XkRGkt3zVAs4DEjBSp1dzQ6HhRuOkDRNl4WtNCrODdPoTgFWAuOWALIK+g9BLfjYkZAEB83vklIKEe128pdjwi3cmeo259NXAsQ=="}, {"i": "l8SCgWy/HCQ7/A4t", "c": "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"}, {"i": "NxNhn+8PppxZrhX5", "c": "by6paYJibtP6lfgShHduvl2BtPZh7CTW1Lk3ueEsIW5VYZU5a7LELxBW4HQQoSyGKKgnDBJoyN7agtbwgsj/lyhH6RcTbzI0GOWBOBXIRT225UWyWAoFSAas7U6eC8tGWXxMdnbp7VkyWjGvJo42PxXnox8szsVFS8TEEPkpAAePfQygNE+ZTa4xGb8BnXSKGwv02c61vJ3hBamgQW4ez8JD3iLPEpgPv4ZESiV0T2uTV1ySnhW4bWcrVCQd1DXfg5lrtxsGGz2HZLikoqjLozoTrUiu5gGi4LWto4zv4Lb2XE0IUAmYW+GeVnWf/KyZCXoVfQHuq4nGzFA33SJmihtKyX5AZgm5A/OAy5y95fQ5v7Wy24fM4VrDrSuDJfUlPl2McAKJ7mM8JtenwmudAQU3ThMwctMfhh10/pQAsO0Qs2mdxbWHRl8NyN7poqjFaWMJxrWx2CIne9sQgEAINBVZQm1mmdfe6r4afA/rlV+AIhzdR/FSk9v8qVhCy122Cbun3V+VHiwiOD83nVvGWaDtwlB+cyBEsdqxU7HutJjSVtr1XwRn9J33foQb2F/zg4odBnR3ItFv/fDiqpaVzQcSqhWHiEB+Oa9SMkjs9INyTm8sKKocj8s4bPSkiTtpfPJvC/dEyJDICOxPtOS/OIhBIu71yIHP6/4LRwE33TwXtnJRBN07542wQJYnUjydIJWiwi7+kXLBE3iswMWwDiGM0hr7hyEYl6mC1N5XLkwEHT+HdRbHV2HFvapw8HAe7wHVSuk2xydeJ2rr/4p6lT6uT5tZBbcsT/Obpj1TXmlu+YH2prwBRvFy3JrYhNgr6V+v4UI4DL00nNTBgP556gV07n/Q9L8hC8zV1fOvFGm8fjlON+zFUnCFa+L0l9Ru5B/wYNMJQn96FkrCi/lsGeJIdTzvmgCHhwG1IEbSAc6AHhkL6YE/f+ToQGGRbpV3EzoLhw+kw2kY30kiGzeG52UHdFkFD4R2d+R9Ez1/I8GrMkKZSFcP6oQHwZIzaJVmuXMcvcwUiP3TgdCRmgPa+VvZPqg7uEglZrzBy0WbyQY2xty5Gv4JeHOZgZOZt+fuhFF3s11kWXyHHXWvGfcQANEKFIpayIesPDS10G1TylRj1PpjIeSlah1l650MksgN4qK/U9lrabWqogHtH+7Zz/VlTWbHAH1WiAHy2ZrDMw9LwQ8HRAH39k/NN5P05Q5IN8x996nnp9o1kBwJPj1iT/WgL4IPHQhJ75ghAWDiFfZtQD06ErCmcAFMvGFn9fwf16mAZJc1X9PGGB3XamrdXirdafnCYzj5uYr8gRzBBBVij+zYsDBcPf3BbtV4vsylMTsNJ0piZPIvYgb5rBMUcbbhxfBxkfbW26z3V/9hDOkoOuymfoGIs2h/D+BHA9VdnnsDgdTH9OcFPpc7KyTkmpl+1i44+XXYWQH50t8ZoanwRn0ygO5du7z5JjVo12s="}, {"i": "0PQPNTqRxwUsa5bT", "c": "TGaz/hoKuCshnCnuXlmujrZ0Zd0SN/0b351+6j0OTYe8VZufIL/xIpHfs7KEWl930BFTTW0NOHnAJhg0zoMVwH1S97O8+MQNuWh7BtxVwD6ATzsQw/GzzzARhENNsjXQ+UMoNs/ofEe8N/Gryv0d9Ak1Y2ggA+vh2bgFaAJ4tBGzOJDQvLA6Xv7iqEVXVejmtlaYtoKvce6zmoBwpP89yr3beZpNkpcf7W9u+R+djgmKJfvNPy6pfzlAnH1bNWCg8JyklLGLR7eNj2uaxaNxe8h8q1AkfmMzF7OEIjb2rA0Bgh3jswjSSHQV+6CILaqQLy1ahXUa75OeKvCXVtVunBf2SIQOeoi+s3cd1l/87Zzn4wNKL7BpXNfbc1XOCb7c72qfIWsPhOAD57RX1W8y8kJ+1OTZIwR8F6l3gr0uQOvcGsgIZ+YD7y492DOADGz0ZotvHErR39gMXrzcrOTkYwXdlbPmloCqm5/DMW/YON36sh0zkISVNG3+IEXVDLxmmkqUik/L02QUgkNlYk/9R+Iijlj/ne+AqguMecEQ2TuVqQuuyZcxp+uAACRdad+TkNgPLIKxt6MFa+HuYTiLu30W6ld15aI4slApJV171DTDeO2qP84+3B3B179gPJc5rdESTBEFSbUNyStaIv9qGwQwbEeMlxDx/uF+HTVE+pwtwJYZnboeD4zY3PTL77ZMwlW0DJF82CzzgQNFJkYQ1lksNW0YL1/xVDk52PYAgQPEppUuhD4qYMEycjJM7X9PeP/+FheH9xGthkK19jUlAYrHwc9qljVVZIMY/j4v8Q0ijm6MFxATbdjS8FdkKN/LQcNzJjE/OQbqbCXdOPezR87lhSt0byrlFoZ35SHa4v7UQO8XPjVKiY5UfH1cdAIrhYIJtw9pimCgHqaMAM6Y+vJpvZKYZUUyZlRC4JqTGdIUM5c8zjoeNcHWokEEXvD1Zk3RuIa5Pq79m56tSAWxICHV8ExntoRsmGZCQqnBh28uMBU8hq5Uh8QFQe53iA/XBUAGvarLldYmRtzz6ZCKWuGtFUarqXgk6/Co6nMGhMAN6YvRxrr4dBpbM+TKzBrxwaxrQAWCEwC/yVvdHWV1EzQb8UHirt4+XGesLSDiNl9yKDREa0BYa0clKx6p+irgq0lKw8XN5IO5+zLoGnE/R/1ElMDtNZVOwg2Y2lx81we1MRNMWgf1Prt7mY9rr1DLziVhJBFRl3nQ1c2Okj3tRLUM8jgvBLbzTL33tdk//aSujytu8/baAv6tJG3LaSqxbT9sl4v8JF0+5PmO3ajQLgstjtVJ5L1ZBpxqz8u0IudojxKpRy8aAZECCohLsPEaW3zRjyOiHat1MLeTJw92ofoLfNyWHWRrVV347HIo/SIZzOjql+U5z1IfvCVZB/RoqJbk+BS32CevKsV4i6ygt3ZDcbuP0tScstefTmRm9/PBE/BMuF7Lm8bEL0R87YNZCQ3TpJjuXQ=="}, {"i": "fUP0y+rBcvjp+mYi", "c": "yiLdzA9GGp1sua+tm9T+LyV0/PbSV/t+ACuTEWTD2itnj8TosOxJSTWj+j3J/PKEri82wuyzP+gMvMN0pIwY5GZGyxNKYl/43PcitV/hPe2dR01RWKAOzzwN0JZcleQ/qEu9+Dc0YOtBCCaHMbUJJVXZ7IbM39DxgrwL3RjsItXAsa/EKdrKM+lIbIjTnJz/T5+ltbeuEbHtbyrDD4pmi8iAFq5ZwNYUYBVwlJuTcFQ6JDyYudYFB4FxJbbxwtmLQdx3BL8h54SIXY1CJ2fH8ZnJ8GJkbq7w0CKZjhwDuC7MtP3E+nmRnKuSTwUNCR0veLu8e+9gIeUZt4s9kgr0b2GW+Ip/MI0y3kUsl5fXOeG9grxVqZlVaKQU1C9nsqFMh866skk7wpHvu/9AuPd668n1b9pVJp7jnOa6/oo5qN8Wfvb4Wjw01LmPFdmP4rgV3DSUcQWMfXpMQe8FCdSTxDQAl1gQAX3411Hfr2ZtJZ5me8LdaTLXFsWwPLIS/WyWCIMxaTJg3WWsN2OqEVuierkIkUxtgtdDK7vP4kWgbFs0z+SLxx11xRVTAlDTYDWCASL/lJGap4F5wLBC9tlVhNCUod3hC6gu/Lz69rl5kxdXQrWgy2fzZdDIbrDxPnv06Cd3s6yukFA8jdyDmruUK2p62T/A2OjjDNA0S333M2fILt1n7COVFNJ2iIIMb8hY6p6Anrlg9UeIxoQIdfV3PbCxhVuqyT/XAn60hA3Um9/YR2eEE8GFTq2N+75oOguCNSENPGvh4l4J45+UIV2kx/DVuw4iJ0hflwjc+/67cygx81UrTbxhV/XOJt71wTT6eKOdbIZ48zGZxTq1r8BcRIyWTQtQ8WIyvRviFjvEJk2VP/MGfymuiTl7PHL8cUxzWP7QtWJPrafiNpndqshmqQiXnlx9YDBV0PrAwTgzUeEZfvWj9dFjckyaEgoCrfXyx9yypoOpDfo/0bqC7HmuVafdOGZ5G8SFM3G34KIFr7TBrOdfPPx5Cgtf3/3gU/xiLHZnSQjok+P/UBRPfMqNe5kIS2AclJh+gSIcxx1haIFpKMKrH2ii6NVirNWgbAAjUo8HDK91bqSQ/6wCnzpzo23SRAqYm0nv0VpM52JIGNbba8WL4Yy59WUG0qMdOoyErFr5KPQL6mjcPyGxYnPzDTL9ZopRL95UqkbdQ/T53ADpk76377XiopDFAhLAuodZiyKOrw=="}, {"i": "jdRl3l7zrHkmbZxN", "c": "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"}]};
 // Ajustes de nome de grupo (valem até a próxima listagem já trazer o nome novo)
 const GRUPO_NOMES={B:'Joao'};
-// Saídas da listagem mais recente para o acesso por senha (hash SHA-256 de BL.s+'|'+nome normalizado, para não expor nomes no repositório público).
-// Valem até os dados criptografados serem gerados de novo; no acesso pelo Firebase a listagem já vem atualizada.
-const SAIDAS=new Set(['0384c73e2d6bf5e3d37095eb07c41d6c44477455898cea4aee9925310570807d']); // listagem de 09/12/2026
-async function hNome(n){const t=BL.s+'|'+norm(n).replace(/\s+/g,' ').trim();const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
-async function aplicarSaidas(){if(!SAIDAS.size||!DB.p)return;const hs=await Promise.all(DB.p.map(p=>hNome(p[0])));DB.p=DB.p.filter((p,i)=>!SAIDAS.has(hs[i]))}
 const GC={A:'#C1272D',B:'#2B5DA8',C:'#2E8B57',D:'#1A1A1A',E:'#E07B1A',F:'#7A7A7A'};
 const $=s=>document.querySelector(s);
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let DB=null, st={tipo:'Culto',data:'',grupo:'',q:'',f:{A:true,C:true,M:true,V:true,N:false}}, rec={p:[],va:0,vc:0}, ready=false;
 
-async function decrypt(pw){
-  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
-  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(BL.s),iterations:BL.n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-  for(const b of BL.b){try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(b.i)},key,b64(b.c));return JSON.parse(new TextDecoder().decode(pt))}catch(e){}}
-  throw new Error('senha');
-}
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
-function show(id){['lock','home','marc','rev','louv','cat','adm','rel'].forEach(s=>$('#'+s).classList.toggle('hidden',s!==id));$('#foot').classList.toggle('hidden',id==='lock');window.scrollTo(0,0)}
+function show(id){['lock','home','marc','rev','louv','cat','adm','rel','afin'].forEach(s=>$('#'+s).classList.toggle('hidden',s!==id));$('#foot').classList.toggle('hidden',id==='lock');window.scrollTo(0,0)}
 
-async function login(pw,remember){
-  $('#err').textContent=''; $('#go').disabled=true; $('#go').textContent='Abrindo…';
-  try{ DB=await decrypt(pw); for(const [L,n] of Object.entries(GRUPO_NOMES)) if(DB.grupos&&L in DB.grupos) DB.grupos[L]=n; await aplicarSaidas(); if(remember) lsSet('pc1:pw',pw); else lsDel('pc1:pw'); setup(); goHome(); }
-  catch(e){ $('#err').textContent='Senha incorreta. Confira com o secretário.'; lsDel('pc1:pw'); show('lock'); }
-  $('#go').disabled=false; $('#go').textContent='Entrar';
-}
-$('#go').onclick=()=>login($('#pw').value,$('#rem').checked);
-$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
 $('#out').onclick=async()=>{lsDel('pc1:pw');if(DB&&DB.fb){try{await (await fbReady).sair()}catch(e){}}location.reload()};
 
 // ---- Firebase: login Google, membros do banco e administração ----
@@ -536,7 +600,7 @@ async function fbEntrar(u){
     LETRAS.forEach(L=>{if((!scope||L===scope)&&(gn[L]||ms.some(m=>m.grupo===L)))grupos[L]=gn[L]||L});
     DB={p:ms.map(m=>[m.nome,m.grupo,m.cat,m.sit]).sort(byNome),grupos,scope,admin:!!a.admin,fb:true,email:em1(u.email),m:ms};
     for(const [L,n] of Object.entries(GRUPO_NOMES)) if(L in DB.grupos&&!gn[L]) DB.grupos[L]=n;
-    lsDel('pc1:pw');setup();goHome();pPull();
+    lsDel('pc1:pw');setup();goHome();pPull();pOuvir();
     F.listagem().then(l=>{if(l&&l.ref)$('#footRef').textContent='listagem de '+l.ref}).catch(()=>{});
     if(DB.admin&&!ms.length)toast('Banco sem membros: importe a listagem em Administração');
   }catch(e){$('#err').textContent='Não foi possível entrar ('+(e.code||e.message)+'). Tente de novo.'}
@@ -547,7 +611,7 @@ $('#gIn').onclick=async()=>{$('#err').textContent='';try{await (await fbReady).e
 fbReady.then(F=>F.onUser(u=>{if(u&&!DB)fbEntrar(u)}));
 
 // ---- Relatórios (a partir das presenças gravadas: banco + aparelho) ----
-const RL={v:'dias',mes:'',per:1,qua:false,pilha:[]};
+const RL={v:'dias',mes:'',per:1,qua:false,g:'',tp:'',pilha:[]};
 const DSEM=['dom','seg','ter','qua','qui','sex','sáb'];
 function rlEncontros(){const pre=`pc1:rec:${SC()||'geral'}:`,out=[];
   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(pre))continue;const [,,,t,d]=k.split(':');
@@ -561,16 +625,46 @@ function relAbrir(){RL.mes=RL.mes||today().slice(0,7);$('#relMes').value=RL.mes;
 function relVoltar(){if(RL.pilha.length){RL.pilha.pop();relRender()}else goHome()}
 function relRender(){const M=$('#relMain'),top=RL.pilha[RL.pilha.length-1];$('#relCtl').classList.toggle('hidden',!!top);$('#relBack').textContent=top?'‹ Voltar':'‹ Início';
   if(top&&top.k==='dia')return relDia(M,top.e);if(top&&top.k==='grupo')return relGrupo(M,top.g);
-  $('#relT').textContent='Relatórios';if(RL.v==='dias')relDias(M);else relGrupos(M);window.scrollTo(0,0)}
+  $('#relT').textContent='Relatórios';if(RL.v==='dias')relDias(M);else if(RL.v==='freq')relFreq(M);else relGrupos(M);window.scrollTo(0,0)}
 function relDias(M){const E=rlEncontros().filter(e=>e.d.startsWith(RL.mes)),val=E.filter(e=>!e.qua);
   const med=val.length?Math.round(val.reduce((a,e)=>a+rlTotal(e.r),0)/val.length):0,dist=new Set();val.forEach(e=>(e.r.p||[]).forEach(n=>dist.add(n)));
   const cad=new Set(DB.p.map(p=>p[0])),dn=[...dist].filter(n=>cad.has(n)).length;
+  const tc={MA:0,MC:0,VA:0,VC:0};val.forEach(e=>{const t=stats(e.r).t;for(const k in tc)tc[k]+=t[k]});
+  const mdf=k=>val.length?String(Math.round(tc[k]/val.length*10)/10).replace('.',','):'0';
+  const pick=(f,min)=>val.filter(f).reduce((a,e)=>{const n=rlTotal(e.r);return !a||(min?n<a.n:n>a.n)?{e,n}:a},null);
+  const bc=pick(e=>e.t==='Culto'),mc=pick(e=>e.t==='Culto',1),be=pick(e=>e.t==='EBD'),dd=x=>x.d.slice(8)+'/'+x.d.slice(5,7);
+  const mm=f=>{const L=val.filter(f);return L.length?String(Math.round(L.reduce((a,e)=>{const t=stats(e.r).t;return a+t.MA+t.MC},0)/L.length*10)/10).replace('.',','):'–'};
   let h=`<div class="rnums"><div><b>${val.length}</b><span>encontros</span></div><div><b>${med}</b><span>média por encontro</span></div><div><b>${dn}</b><span>pessoas distintas</span></div></div>`;
-  h+=`<p class="note">Culto de quarta (Culto das Senhoras) aparece na lista, mas fica fora da média e das pessoas distintas.</p><div class="rlist">`;
+  h+=`<h2 class="sec">Média por encontro</h2><div class="rnums rnums4"><div><b>${mdf('MA')}</b><span>Membros (Adultos)</span></div><div><b>${mdf('MC')}</b><span>Membros (CIAS)</span></div><div><b>${mdf('VA')}</b><span>Visitantes (Adultos)</span></div><div><b>${mdf('VC')}</b><span>Visitantes (CIAS)</span></div></div>`;
+  h+=`<h2 class="sec">Destaques do mês</h2><div class="rnums rnums3"><div><b>${bc?bc.n:'–'}</b><span>melhor culto${bc?' · '+dd(bc.e):''}</span></div><div><b>${mc?mc.n:'–'}</b><span>menor culto${mc?' · '+dd(mc.e):''}</span></div><div><b>${be?be.n:'–'}</b><span>melhor EBD${be?' · '+dd(be.e):''}</span></div></div>`;
+  h+=`<h2 class="sec">Média de membros por tipo</h2><div class="rnums rnums2"><div><b>${mm(e=>e.t==='Culto')}</b><span>cultos noturnos</span></div><div><b>${mm(e=>e.t==='EBD')}</b><span>EBD</span></div></div>`;
+  h+=`<h2 class="sec">Evolução da presença</h2><div class="chart">${relLinha(val)}</div>`;
+  h+=relPorGrupo(val);
+  h+=`<p class="note">Culto de quarta (Culto das Senhoras) aparece na lista, mas fica fora da média, dos destaques, do gráfico e das pessoas distintas.</p><div class="rlist">`;
   if(!E.length)h+='<div class="empty">Nenhuma marcação neste mês.</div>';
   E.forEach((e,i)=>{const n=rlTotal(e.r),st=stats(e.r),mt=Object.entries(st.g).filter(([L])=>L).reduce((a,[,x])=>a+x.MA+x.MC,0);
-    h+=`<button class="ritem${e.qua?' qua':''}" data-i="${i}"><span class="dt">${e.d.slice(8)}/${e.d.slice(5,7)}<small>${DSEM[e.ds]}</small></span><span class="md"><b>${e.qua?'Culto das Senhoras':e.t}</b><br>${mt} membros · ${n-mt} visitantes</span><span class="n">${n}</span></button>`});
+    h+=`<button class="ritem${e.qua?' qua':''}" data-i="${i}"><span class="dt">${e.d.slice(8)}/${e.d.slice(5,7)}<small>${DSEM[e.ds]}</small></span><span class="md"><b>${e.qua?'Culto das Senhoras':e.t}</b><br>${mt} membros · ${n-mt} visitantes<span class="cats">M Adultos ${st.t.MA} · M CIAS ${st.t.MC} · V Adultos ${st.t.VA} · V CIAS ${st.t.VC}</span></span><span class="n">${n}</span></button>`});
   M.innerHTML=h+'</div>';M.querySelectorAll('.ritem').forEach(b=>b.onclick=()=>{RL.pilha.push({k:'dia',e:E[+b.dataset.i]});relRender()})}
+function relPdf(){const P=$('#relPrint'),tt=document.title,top=RL.pilha[RL.pilha.length-1];
+  const titulo=top?$('#relT').textContent:'Relatórios · '+(RL.v==='dias'?'Dia a dia':RL.v==='freq'?'Frequência':'Grupos');
+  P.innerHTML=`<div class="pp-head"><b>${escH(titulo)}</b><span>${rlNomeMes()}</span></div><main>${$('#relMain').innerHTML}</main>`;
+  document.title=top?(top.k==='dia'?'Culto-'+top.e.d:'Grupo-'+top.g)+'-PC1':'Relatorio-PC1-'+RL.mes;
+  const fim=()=>{document.title=tt;P.innerHTML='';window.removeEventListener('afterprint',fim)};
+  window.addEventListener('afterprint',fim);window.print()}
+function relPorGrupo(val){const n=val.length;if(!n||!Object.keys(DB.grupos).length)return '';
+  const rows=Object.entries(DB.grupos).map(([L,l])=>{const dist=new Set();let s=0;
+    val.forEach(e=>{const x=stats(e.r).g[L];s+=x.MA+x.MC;x.nomes.forEach(p=>dist.add(p[0]))});
+    return {L,l,cad:DB.p.filter(p=>p[1]===L).length,v:dist.size,m:s/n}});
+  let h=`<h2 class="sec">Por grupo no mês</h2><div class="tbl"><table><thead><tr><th>Grupo</th><th>Cadastr.</th><th>Vieram</th><th>%</th><th>Média/enc.</th></tr></thead><tbody>`;
+  rows.forEach(r=>{h+=`<tr><td><span class="gdot" style="background:${GC[r.L]}"></span>${r.L} · ${escH(r.l)}</td><td>${r.cad}</td><td><b>${r.v}</b></td><td>${pct(r.v,r.cad)}</td><td>${String(Math.round(r.m*10)/10).replace('.',',')}</td></tr>`});
+  return h+'</tbody></table></div><p class="note">Vieram = pessoas distintas do grupo com ao menos uma presença no mês. Média/enc. = presentes do grupo por encontro.</p>'}
+function relLinha(val){const pts=val.map(e=>rlTotal(e.r)),n=pts.length;if(n<2)return '<p class="note">O gráfico aparece quando houver pelo menos dois encontros no mês.</p>';
+  const W=320,H=160,pl=30,pr=10,pt=12,pb=28,ym=Math.max(...pts)*1.1||1,X=i=>pl+i*(W-pl-pr)/(n-1),Y=v=>H-pb-(v/ym)*(H-pb-pt),step=Math.ceil(n/8),dm=e=>e.d.slice(8)+'/'+e.d.slice(5,7);
+  const grid=[0,0.5,1].map(f=>{const v=Math.round(ym*f),y=Y(v).toFixed(1);return `<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#E5E5E5"/><text x="${pl-4}" y="${+y+3}" text-anchor="end" font-size="9" fill="#7A7A7A">${v}</text>`}).join('');
+  const path=pts.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+  const dots=pts.map((v,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3" fill="#C1272D"><title>${dm(val[i])}: ${v}</title></circle>`).join('');
+  const labs=val.map((e,i)=>i%step===0||i===n-1?`<text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="9" fill="#7A7A7A">${dm(e)}</text>`:'').join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Evolução da presença no mês">${grid}<path d="${path}" fill="none" stroke="#C1272D" stroke-width="2"/>${dots}${labs}</svg>`}
 function relDia(M,e){$('#relT').textContent=`${e.qua?'Culto das Senhoras':e.t} · ${DSEM[e.ds]} ${fmt(e.d)}`;
   const st=stats(e.r);let h=`<div class="rnums"><div><b>${rlTotal(e.r)}</b><span>presentes</span></div><div><b>${(e.r.va||0)+(e.r.vc||0)}</b><span>visitantes sem cadastro</span></div><div><b>${pct(st.t.pc,st.t.cad)}</b><span>dos cadastrados</span></div></div>`;
   h+=`<h2 class="sec">Por grupo</h2><div class="tbl"><table>${tabelaGrupos(e.r)}</table></div><h2 class="sec">Presentes</h2><div class="mlist">`;
@@ -591,6 +685,32 @@ function relGrupos(M){const {E,c}=rlDados(),n=E.length;
   M.innerHTML=h;
   M.querySelector('#relPer').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q)RL.qua=!RL.qua;else RL.per=+b.dataset.p;relRender()};
   M.querySelectorAll('tr.cl').forEach(r=>r.onclick=()=>{RL.pilha.push({k:'grupo',g:r.dataset.g});relRender()})}
+// Frequência: cada pessoa com quantidade de presenças, % sobre os encontros do período e última presença
+function rlFreq(){const {E,c}=rlDados(),n=E.length,ult={};E.forEach(e=>(e.r.p||[]).forEach(x=>{ult[x]=e.d}));
+  const cat=e=>e.t==='EBD'?'EBD':({0:'Dom',1:'Seg',2:'Ter',3:'Qua',4:'Qui',6:'Sáb'})[e.ds];
+  const keys=['Seg','Ter',...(RL.qua?['Qua']:[]),'Qui','Sáb','EBD','Dom'];
+  const rows=DB.p.filter(p=>(!RL.g||p[1]===RL.g)&&(!RL.tp||(RL.tp==='V')===(p[3]==='V'))).map(p=>{const k={Seg:0,Ter:0,Qua:0,Qui:0,Sáb:0,EBD:0,Dom:0};
+    E.forEach(e=>{if((e.r.p||[]).includes(p[0])){const x=cat(e);if(x)k[x]++}});
+    return {nome:p[0],g:p[1],cat:p[2],sit:p[3],q:c[p[0]]||0,u:ult[p[0]]||'',k}})
+    .sort((a,b)=>b.q-a.q||a.nome.localeCompare(b.nome,'pt'));
+  return {n,rows,keys}}
+function relFreq(M){const {n,rows,keys}=rlFreq(),pc=q=>n?Math.round(q/n*100)+'%':'–',gs=Object.keys(DB.grupos);
+  let h=`<div class="chips" id="relPer">${[[1,'Mês'],[3,'3 meses'],[6,'6 meses'],[12,'12 meses']].map(([v,t])=>`<button class="chip${RL.per===v?' on':''}" data-p="${v}">${t}</button>`).join('')}<button class="chip${RL.qua?' on':''}" data-q="1">Incluir quarta</button></div>`;
+  h+=`<div class="chips" id="relTf"><button class="chip${RL.tp?'':' on'}" data-t="">Todos</button><button class="chip${RL.tp==='M'?' on':''}" data-t="M">Membros</button><button class="chip${RL.tp==='V'?' on':''}" data-t="V">Visitantes</button></div>`;
+  if(gs.length>1)h+=`<div class="chips" id="relGf"><button class="chip${RL.g?'':' on'}" data-g="">Todos os grupos</button>${gs.map(L=>`<button class="chip${RL.g===L?' on':''}" data-g="${L}">Grupo ${L}</button>`).join('')}</div>`;
+  const com=rows.filter(r=>r.q).length;
+  h+=`<p class="note">${rlNomeMes()} · ${n} encontro${n===1?'':'s'}${RL.qua?'':' (sem o culto de quarta)'} · ${rows.length} pessoas, ${com} com ao menos uma presença.</p>`;
+  h+='<div class="tbl"><table class="fqt"><thead><tr><th>Nome</th><th>Tipo</th><th>Grupo</th><th>Presenças</th><th>%</th><th>Última</th>'+keys.map(k=>`<th>${k}</th>`).join('')+'</tr></thead><tbody>';
+  rows.forEach(r=>{h+=`<tr${r.q?'':' class="zero"'}><td>${escH(r.nome)}</td><td>${r.sit==='V'?'Visitante':'Membro'}</td><td>${r.g?`<span class="gdot" style="background:${GC[r.g]||'#999'}"></span>${r.g}`:''}</td><td><b>${r.q}</b>/${n}</td><td>${pc(r.q)}</td><td>${r.u?fmt(r.u):'–'}</td>${keys.map(k=>r.k[k]?`<td class=fq-on>${r.k[k]}</td>`:'<td class=fq-off>0</td>').join('')}</tr>`});
+  h+='</tbody></table></div><p class="note">% = presenças da pessoa dividido pelos encontros do período. Para baixar em planilha, use o botão abaixo; para PDF, “Exportar PDF” no topo.</p><div class="actions mt" style="grid-template-columns:1fr"><button class="btn ghost" id="relFcsv">Baixar planilha (CSV)</button></div>';
+  M.innerHTML=h;
+  M.querySelector('#relPer').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q)RL.qua=!RL.qua;else RL.per=+b.dataset.p;relRender()};
+  M.querySelector('#relTf').onclick=e=>{const b=e.target.closest('button');if(!b)return;RL.tp=b.dataset.t;relRender()};
+  const gf=M.querySelector('#relGf');if(gf)gf.onclick=e=>{const b=e.target.closest('button');if(!b)return;RL.g=b.dataset.g;relRender()};
+  M.querySelector('#relFcsv').onclick=()=>{const {n,rows}=rlFreq(),q=x=>`"${String(x).replace(/"/g,'""')}"`,{de,ate}=rlPeriodo();
+    const L=[['nome','grupo','categoria','situacao','presencas','encontros','percentual','ultima_presenca','seg','ter','qua','qui','sab','ebd','dom']];
+    rows.forEach(r=>L.push([r.nome,r.g,r.cat==='C'?'CIAS':'Adulto',r.sit==='V'?'Visitante':'Membro',r.q,n,n?Math.round(r.q/n*1000)/10:'',r.u?fmt(r.u):'',...['Seg','Ter','Qua','Qui','Sáb','EBD','Dom'].map(x=>r.k[x])]));
+    lvBaixar(new Blob(['\ufeff'+L.map(r=>r.map(q).join(';')).join('\n')],{type:'text/csv;charset=utf-8'}),`frequencia-${de}-a-${ate}.csv`)}}
 function relGrupo(M,L){$('#relT').textContent=`Grupo ${L} · ${DB.grupos[L]||''}`;const {E,c}=rlDados(),n=E.length,ms=DB.p.filter(p=>p[1]===L);
   const ult={};E.forEach(e=>(e.r.p||[]).forEach(x=>{ult[x]=e.d}));
   const vi=ms.filter(p=>c[p[0]]).sort((a,b)=>c[b[0]]-c[a[0]]||byNome(a,b)),nv=ms.filter(p=>!c[p[0]]).sort(byNome);
@@ -602,12 +722,26 @@ function relGrupo(M,L){$('#relT').textContent=`Grupo ${L} · ${DB.grupos[L]||''}
   M.innerHTML=h+'</div>';window.scrollTo(0,0)}
 function setupRel(){$('#openRel').onclick=relAbrir;$('#relBack').onclick=relVoltar;
   $('#relMes').onchange=e=>{RL.mes=e.target.value||today().slice(0,7);relRender()};
+  $('#relPdf').onclick=relPdf;
   $('#relV').onclick=e=>{const v=e.target.dataset.v;if(!v)return;RL.v=v;[...$('#relV').children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));relRender()}}
 
 // Administração
 const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ADM={lista:null};
-function admAbrir(){show('adm');$('#admCsv').value='';$('#admPrev').innerHTML='';$('#admGo').classList.add('hidden');ADM.lista=null;admInfo();admRenderAcessos()}
+const ADM={lista:null,louv:null};
+function admAbrir(){show('adm');$('#admCsv').value='';$('#admPrev').innerHTML='';$('#admGo').classList.add('hidden');ADM.lista=null;$('#admLouv').value='';$('#admLouvPrev').innerHTML='';$('#admLouvGo').classList.add('hidden');ADM.louv=null;admInfo();admRenderAcessos()}
+// coletânea: lê o JSON gerado a partir da planilha e grava no banco (id do louvor = mesma regra do app)
+async function admLouvLer(f){try{const j=JSON.parse(await f.text());if(!Array.isArray(j.catalogo))throw 0;
+    const catalogo=[],vistos=new Set();
+    j.catalogo.forEach(x=>{const e={n:String(x.n||''),t:String(x.t||''),c:x.c||'',tom:x.tom||'',tema:x.tema||''};if(x.l)e.l=x.l;if(x.p)e.p=x.p;if(x.e)e.e=x.e;e.id=lvId(e);if(!e.t||vistos.has(e.id))return;vistos.add(e.id);catalogo.push(e)});
+    const listas=(j.listas||[]).map(l=>({id:lvKey(l.d,l.t),d:l.d,t:l.t,itens:(l.itens||[]).map(it=>{const o={n:String(it.n||''),t:String(it.t||'')};if(it.c)o.c=it.c;if(it.pr)o.pr=true;if(it.cr)o.cr=true;if(it.ph)o.ph=true;return o})}));
+    ADM.louv={catalogo,letra:j.letra||'',listas};
+    $('#admLouvPrev').innerHTML=`<p class="note">${catalogo.length} louvores (${catalogo.filter(e=>e.c==='Coletânea ICM').length} da coletânea, ${catalogo.filter(e=>e.c!=='Coletânea ICM').length} avulsos e CIAs) e ${listas.length} listas de culto.</p>`;
+    $('#admLouvGo').classList.remove('hidden')}
+  catch(e){ADM.louv=null;$('#admLouvGo').classList.add('hidden');$('#admLouvPrev').innerHTML='<p class="note">Arquivo inválido. Use o louvores-banco-2027.json.</p>'}}
+async function admLouvGravar(){if(!ADM.louv)return;const b=$('#admLouvGravar');b.disabled=true;b.textContent='Gravando…';
+  try{const F=await fbReady,r=await F.importarLouvores(ADM.louv);lsDel(LK+'colt2');lsDel(LK+'colp');
+    toast(`${r.louvores} louvores gravados${r.removidos?` · ${r.removidos} retirados`:''}`);setTimeout(()=>location.reload(),900)}
+  catch(e){toast('Erro ao gravar: '+(e.code||e.message));b.disabled=false;b.textContent='Gravar louvores no banco'}}
 async function admInfo(){const F=await fbReady,l=await F.listagem();
   $('#admInfo').textContent=l&&l.total?`No banco: ${l.total} pessoas${l.ref?` · listagem ${l.ref}`:''}${l.em&&l.em.toDate?` · gravada em ${l.em.toDate().toLocaleDateString('pt-BR')}`:''}`:'O banco ainda não tem membros. Importe a listagem abaixo.'}
 function slug(s){return norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,120)}
@@ -706,6 +840,8 @@ function setupAdm(){
   $('#openAdm').onclick=admAbrir;$('#admBack').onclick=goHome;
   $('#admCsv').onchange=e=>{const f=[...e.target.files];if(f.length)admPrevia(f)};
   $('#admGravar').onclick=admGravar;
+  $('#admLouv').onchange=e=>{const f=e.target.files[0];if(f)admLouvLer(f)};
+  $('#admLouvGravar').onclick=admLouvGravar;
   $('#admAdd').onclick=async()=>{const e=em1($('#admEmail').value);if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){toast('Informe um e-mail válido');return}
     try{await (await fbReady).salvarAcesso(e,{grupo:$('#admGrupo').value,admin:$('#admAdm').checked});$('#admEmail').value='';$('#admAdm').checked=false;admRenderAcessos();toast('Acesso liberado')}
     catch(x){toast('Erro: '+(x.code||x.message))}};
@@ -725,23 +861,59 @@ function load(){
 function save(){rec.upd=Date.now();lsSet(key(),rec);pSync(key(),rec)}
 
 // ---- presenças no banco (Firestore): grava cada marcação e traz o que foi marcado em outros aparelhos ----
-const PS={t:{}};
+const PS={t:{},pend:new Set(),err:{},unsub:null};
 function pId(k){const [,,e,t,d]=k.split(':');return `${t}_${d}_${e}`}
 function pDoc(k,r){const [,,e,t,d]=k.split(':');return {tipo:t,data:d,escopo:e==='geral'?'':e,p:r.p||[],va:r.va||0,vc:r.vc||0,imp:r.imp||null,src:r.src||null,upd:r.upd||Date.now(),por:DB.email||''}}
-function pSync(k,r){if(!DB||!DB.fb)return;clearTimeout(PS.t[k]);PS.t[k]=setTimeout(async()=>{try{(await fbReady).salvarPresenca(pId(k),pDoc(k,r)).catch(e=>console.warn('presença',e))}catch(e){}},700)}
+// envia a versão atual deste aparelho; sai da lista de pendentes só quando o banco confirma
+function pEnviar(k){clearTimeout(PS.t[k]);delete PS.t[k];const r=lsGet(k,null);if(!r||!DB||!DB.fb)return Promise.resolve();
+  return fbReady.then(F=>F.salvarPresenca(pId(k),pDoc(k,r))).then(()=>{if(!PS.t[k])PS.pend.delete(k);delete PS.err[k];lsSet('pc1:ok:'+k,Date.now());regStatus()},e=>{PS.pend.delete(k);PS.err[k]=(e&&(e.code||e.message))||'erro desconhecido';regStatus();throw e})}
+function pSync(k){if(!DB||!DB.fb)return;PS.pend.add(k);clearTimeout(PS.t[k]);PS.t[k]=setTimeout(()=>pEnviar(k).catch(e=>console.warn('presença',e)),700);regStatus()}
+// ao sair do app (ou trocar de aba) envia na hora o que ainda estava esperando o prazo de 0,7 s
+function pDescarregar(){Object.keys(PS.t).forEach(k=>pEnviar(k).catch(()=>{}))}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pDescarregar()});
+window.addEventListener('pagehide',pDescarregar);
+window.addEventListener('online',()=>{if(DB&&DB.fb)pPull()});
+// texto de situação da presença que está na tela
+function regStatus(){const el=$('#regS');if(!el||!DB||!DB.fb)return;const k=key(),t=v=>new Date(v).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  const ok=lsGet('pc1:ok:'+k,0),reg=lsGet('pc1:regAt:'+k,0);
+  if(PS.err[k]){el.textContent='Não foi salvo no banco ('+PS.err[k]+'). Toque em Registrar dados de novo.';el.style.color='#B00020';return}
+  el.textContent=PS.pend.has(k)?'Pendente: será enviado quando houver internet.':(ok&&(!reg||ok>reg))?'Salvo no banco às '+t(ok):reg?'Registrado às '+t(reg):'';
+  el.style.color=PS.pend.has(k)?'#8a5a00':''}
+// botão Registrar: grava agora e confirma (ou avisa que ficou pendente sem internet)
+async function pRegistrar(){if(!DB||!DB.fb)return;const k=key(),b=$('#reg');b.disabled=true;lsSet(k,rec);
+  PS.pend.add(k);delete PS.err[k];clearTimeout(PS.t[k]);delete PS.t[k];$('#regS').textContent='Registrando…';
+  const envio=pEnviar(k).then(()=>{lsSet('pc1:regAt:'+k,Date.now());regStatus();return 'ok'});
+  envio.catch(()=>{});
+  const prazo=new Promise(r=>setTimeout(()=>r('pendente'),8000));
+  try{const r=await Promise.race([envio,prazo]);
+    toast(r==='ok'?'Presença registrada':'Sem conexão: fica salva e será enviada automaticamente')}
+  catch(e){toast('Não foi possível salvar no banco. Veja a mensagem na tela.')}
+  finally{b.disabled=false;regStatus()}}
+// ao vivo: quando outro aparelho grava presença, esta tela recebe sem precisar recarregar
+function pOuvir(){if(!DB||!DB.fb)return;fbReady.then(F=>{if(PS.unsub)PS.unsub();PS.unsub=F.ouvirPresencas(SC(),pReceber)})}
+function pReceber(lista){let mudou=false;
+  for(const d of lista){const k=`pc1:rec:${d.escopo||'geral'}:${d.tipo}:${d.data}`;if(pAplicar(k,d))mudou=true}
+  if(!mudou)return;
+  if(!$('#marc').classList.contains('hidden')){load();render()}else if(!$('#home').classList.contains('hidden'))goHome()}
+// aplica o registro do banco: se o do banco for mais novo, substitui; se o local for mais novo (o relógio do aparelho pode estar errado),
+// ainda acrescenta os nomes que o banco tem e este aparelho não tem, para ninguém ficar de fora. Devolve true se mudou.
+function pAplicar(k,d){const l=lsGet(k,null);
+  if(!l||(d.upd||0)>(l.upd||0)){lsSet(k,pLocal(d));return true}
+  const falta=(d.p||[]).filter(n=>!(l.p||[]).includes(n));
+  if(!falta.length)return false;
+  l.p=[...(l.p||[]),...falta];lsSet(k,l);return true}
 function pLocal(d){const r={p:d.p||[],va:d.va||0,vc:d.vc||0,upd:d.upd||0};if(d.imp)r.imp=d.imp;if(d.src)r.src=d.src;return r}
 async function pPull(){if(!DB||!DB.fb)return;try{const F=await fbReady,rem=await F.presencas(SC(),!SC()),pre=`pc1:rec:${SC()||'geral'}:`,vis=new Set();
     let mudou=false;
-    // acesso geral lê também as marcações dos grupos (cada uma guarda no seu escopo)
-    for(const d of rem){const k=`pc1:rec:${d.escopo||'geral'}:${d.tipo}:${d.data}`;vis.add(k);const l=lsGet(k,null);
-      if(!l||(d.upd||0)>(l.upd||0)){lsSet(k,pLocal(d));mudou=true}else if((l.upd||0)>(d.upd||0))pSync(k,l)}
+    for(const d of rem){const k=`pc1:rec:${d.escopo||'geral'}:${d.tipo}:${d.data}`;vis.add(k);
+      if(pAplicar(k,d))mudou=true;else{const l=lsGet(k,null);if(l&&(l.upd||0)>(d.upd||0))pSync(k,l)}}
     // marcações feitas antes do banco: sobem uma vez
     const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(pre)&&!vis.has(k)&&/^\d{4}-\d{2}-\d{2}$/.test(k.split(':')[4]))ks.push(k)}
     ks.forEach(k=>{const l=lsGet(k,null);if(l&&((l.p||[]).length||l.va||l.vc)){if(!l.upd){l.upd=Date.now();lsSet(k,l)}pSync(k,l)}});
     if(mudou){if(!$('#marc').classList.contains('hidden')){load();render()}else if(!$('#home').classList.contains('hidden'))goHome()}}
   catch(e){console.warn('presenças',e)}}
 async function pAtual(){if(!DB||!DB.fb)return;const k=key();try{const d=await (await fbReady).presenca(pId(k));const l=lsGet(k,null);
-    if(d&&(!l||(d.upd||0)>(l.upd||0))&&k===key()){lsSet(k,pLocal(d));load();render()}}catch(e){}}
+    if(d&&k===key()&&pAplicar(k,d)){load();render()}}catch(e){}}
 
 // ---- aniversários (vêm da listagem importada no banco) ----
 function anivRender(mes){const B=$('#aniv');if(!DB||!DB.m||!DB.m.some(m=>m.aniv)){B.classList.add('hidden');return}
@@ -775,6 +947,7 @@ function setup(){
   $('#openMarc').onclick=()=>{st.data=$('#data').value||today();load();render();show('marc');sizeNav();pAtual()};
   setupRev();setupAdm();setupRel();
   $('#back').onclick=goHome;
+  $('#reg').onclick=pRegistrar;
   $('#data').onchange=e=>{st.data=e.target.value||today();load();render();pAtual()};
   $('#tipo').onclick=e=>{const t=e.target.dataset.t;if(!t)return;st.tipo=t;[...$('#tipo').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));load();render();pAtual()};
   $('#tabs').onclick=e=>{const v=e.target.dataset.v;if(!v)return;[...$('#tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));
@@ -804,11 +977,13 @@ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function syncFilt(){[...$('#filt').querySelectorAll('[data-f]')].forEach(b=>{b.classList.toggle('on',!!st.f[b.dataset.f]);b.setAttribute('aria-pressed',!!st.f[b.dataset.f])})}
 function syncChips(){[...$('#chips').children].forEach(b=>b.classList.toggle('on',b.dataset.g===st.grupo))}
 function renderVQ(){$('#va').textContent=rec.va||0;$('#vc').textContent=rec.vc||0}
-function visible(){const q=norm(st.q.trim());const f=st.f,set=new Set(rec.p);return DB.p.filter(p=>(!f.N||!set.has(p[0]))&&(!st.grupo||p[1]===st.grupo)&&f[p[2]==='C'?'C':'A']&&f[p[3]==='V'?'V':'M']&&(!q||norm(p[0]).includes(q)))}
-function renderVisCount(){const v=visible(),set=new Set(rec.p);const n=v.filter(p=>set.has(p[0])).length;
+// no acesso geral, a lista mostra também quem os líderes de grupo marcaram na mesma data (sem gravar no registro geral)
+function marcados(){const s=new Set(rec.p);if(SC())return s;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('pc1:rec:')||k.startsWith('pc1:rec:geral:'))continue;const [,,,t,d]=k.split(':');if(t!==st.tipo||d!==st.data)continue;(lsGet(k,null)||{p:[]}).p.forEach(n=>s.add(n))}return s}
+function visible(){const q=norm(st.q.trim());const f=st.f,set=marcados();return DB.p.filter(p=>(!f.N||!set.has(p[0]))&&(!st.grupo||p[1]===st.grupo)&&f[p[2]==='C'?'C':'A']&&f[p[3]==='V'?'V':'M']&&(!q||norm(p[0]).includes(q)))}
+function renderVisCount(){const v=visible(),set=marcados();const n=v.filter(p=>set.has(p[0])).length;
   const f=st.f,filtrado=!(f.A&&f.C&&f.M&&f.V)||f.N;const scope=st.grupo?`no Grupo ${st.grupo}`:(st.q.trim()||filtrado?'no filtro':'na lista');$('#vis').textContent=`${n} de ${v.length} marcados ${scope}`}
 function renderList(){
-  const set=new Set(rec.p), L=$('#list'); L.innerHTML=''; renderVisCount();
+  const set=marcados(), L=$('#list'); L.innerHTML=''; renderVisCount();
   const items=visible();
   if(!items.length){L.innerHTML='<div class="empty">Nenhum nome encontrado. Visitante novo entra na contagem de visitantes sem cadastro, no topo.</div>';return}
   const frag=document.createDocumentFragment();
@@ -874,7 +1049,7 @@ function renderBanner(){const b=$('#rban');if(!rec.imp){b.classList.add('hidden'
   const imp=new Set(rec.imp),add=rec.p.filter(n=>!imp.has(n)).length,tir=rec.imp.filter(n=>!rec.p.includes(n)).length;
   b.innerHTML=`<b>Revisando relatório recebido.</b> A mensagem trouxe ${rec.imp.length} ${rec.imp.length===1?'nome':'nomes'}`+(add?`; você acrescentou ${add}`:'')+(tir?` e desmarcou ${tir}`:'')+'. Use o filtro “Não marcados” para achar quem ficou de fora e depois envie o Resumo corrigido.';
   b.classList.remove('hidden')}
-function render(){renderVQ();renderList();renderHead()}
+function render(){renderVQ();renderList();renderHead();regStatus()}
 function sizeNav(){const h=document.querySelector('header');if(h.offsetHeight)document.querySelector('nav').style.top=h.offsetHeight+'px'}
 function sizeNavLv(){const h=document.querySelector('#louv header');if(h.offsetHeight)$('#lvTabs').style.top=h.offsetHeight+'px'}
 window.addEventListener('resize',()=>{sizeNav();sizeNavLv()});new ResizeObserver(sizeNav).observe(document.querySelector('header'));
@@ -947,7 +1122,7 @@ function lerRev(){
     .sort((a,b)=>h.c[b[0]]-h.c[a[0]]||a[0].localeCompare(b[0]));
   RV={r,ok:m.ok,extra:new Set()};
   const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  let hh=`<div class="rcard"><h2>${r.tipo} ${fmt(r.data)}</h2><p class="sub">${r.escopo?`Enviado com a senha do Grupo ${r.escopo} · ${esc(DB.grupos[r.escopo]||'')}`:'Enviado com o acesso geral'}</p>
+  let hh=`<div class="rcard"><h2>${r.tipo} ${fmt(r.data)}</h2><p class="sub">${r.escopo?`Enviado pelo acesso do Grupo ${r.escopo} · ${esc(DB.grupos[r.escopo]||'')}`:'Enviado com o acesso geral'}</p>
   <div class="nums"><div><b>${m.ok.length}</b><span>nomes reconhecidos</span></div><div><b>${r.va+r.vc}</b><span>visitantes sem cadastro</span></div><div><b>${somaN}</b><span>total</span></div></div>`;
   if(temNum&&somaR!==somaN)hh+=`<div class="chk2 warn"><i>!</i><div>Os números do resumo (${somaR}) não batem com os nomes marcados (${somaN}). Vale conferir com o marcador.</div></div>`;
   else if(temNum)hh+=`<div class="chk2 ok"><i>✓</i><div>Os números do resumo batem com os nomes marcados.</div></div>`;
@@ -991,10 +1166,10 @@ function abrirRev(){
 // ---------- Lista de louvores ----------
 // Coletânea: [número, nome]. Soma-se à aba Coletanea da planilha e ao que for importado em Ajustes.
 const COLETANEA=[];
-// Endereço padrão da planilha (Apps Script). Pode ficar vazio: cada aparelho informa o seu em Ajustes.
-const LOUV_URL='https://script.google.com/macros/s/AKfycbx4jzh9yNMAZytECIdwqyukOh7i7I1n0huSNbhuYsqNTg3CGqQKg9-3VIwVYeZcTEmh/exec';
-const LV={tipo:'Culto',data:'',q:'',per:90,lista:null,img:null}, LK='pc1:louv:';
-const lvCfg=()=>Object.assign({dias:7,url:LOUV_URL},lsGet(LK+'cfg',{}));
+// Catálogo e listas ficam no Firestore (coleções louvores e listas). Aqui é só a cópia local do aparelho.
+const LV={tipo:'Culto',data:'',q:'',per:90,lista:null,img:null,cmEdit:null}, LK='pc1:louv:';
+const lvCfg=()=>Object.assign({dias:7},lsGet(LK+'cfg',{}));
+const lvOn=()=>!!(DB&&DB.fb);
 const lvKey=(d,t)=>`${d}|${t}`;
 const lvAll=()=>lsGet(LK+'listas',{});
 const lvSetAll=o=>lsSet(LK+'listas',o);
@@ -1018,15 +1193,19 @@ const lvDet=c=>[c.c,c.tom?`Tom ${c.tom}`:'',c.tema].filter(Boolean).join(' · ')
 const lvId=it=>it.n?'n'+it.n:'t'+norm(it.t).replace(/[^a-z0-9]+/g,' ').trim();
 const lvNum=it=>it.n||it.d||'';
 const lvNome=it=>lvNum(it)?`${lvNum(it)} · ${it.t}`:it.t;
+// itens que não são louvor: Pregação (pr) e Crianças ainda sem louvor definido (ph). Ficam fora de contagens, alertas e análise.
+const lvNL=it=>!!(it.pr||it.ph);
+const lvReais=a=>(a||[]).filter(x=>!lvNL(x));
+const lvTxtItem=x=>x.t.toUpperCase()+(x.cr&&!x.ph?' (CRIANÇAS)':'');
 const dDiff=(a,b)=>Math.round((new Date(a+'T12:00')-new Date(b+'T12:00'))/864e5);
-function lvUsos(){const u={};for(const l of Object.values(lvAll())){if(l.del)continue;(l.itens||[]).forEach(it=>{(u[lvId(it)]=u[lvId(it)]||[]).push({d:l.d,t:l.t,it})})}
+function lvUsos(){const u={};for(const l of Object.values(lvAll())){if(l.del)continue;(l.itens||[]).forEach(it=>{if(lvNL(it))return;(u[lvId(it)]=u[lvId(it)]||[]).push({d:l.d,t:l.t,it})})}
   Object.values(u).forEach(a=>a.sort((x,y)=>y.d.localeCompare(x.d)));return u}
 // última vez antes (ou no mesmo dia, em outro culto) da data da lista aberta
 function lvUltimo(it,usos){const k=lvKey(LV.data,LV.tipo);const a=(usos[lvId(it)]||[]).filter(x=>x.d<=LV.data&&lvKey(x.d,x.t)!==k);return a[0]||null}
 function lvQuando(u){if(!u)return'';const n=dDiff(LV.data,u.d);return n===0?`cantado hoje (${u.t})`:n===1?`cantado ontem (${u.t})`:`cantado há ${n} dias · ${u.t} ${fmt(u.d)}`}
 const lvRecente=u=>u&&dDiff(LV.data,u.d)<lvCfg().dias;
 
-function lvLoad(){const l=lvAll()[lvKey(LV.data,LV.tipo)];LV.lista=(l&&!l.del)?JSON.parse(JSON.stringify(l)):{d:LV.data,t:LV.tipo,itens:[]}}
+function lvLoad(){LV.subst=null;const l=lvAll()[lvKey(LV.data,LV.tipo)];LV.lista=(l&&!l.del)?JSON.parse(JSON.stringify(l)):{d:LV.data,t:LV.tipo,itens:[]}}
 function lvSave(){const o=lvAll(),k=lvKey(LV.data,LV.tipo);LV.lista.upd=Date.now();LV.lista.pend=true;
   if(!LV.lista.itens.length){if(o[k]){o[k]={d:LV.data,t:LV.tipo,itens:[],del:true,upd:Date.now(),pend:true}}}else o[k]=LV.lista;
   lvSetAll(o);LV.img=null;lvSyncSoon()}
@@ -1035,17 +1214,38 @@ function lvAdd(it){
   if(LV.lista.itens.some(x=>lvId(x)===lvId(it))){toast('Já está na lista');return}
   const u=lvUltimo(it,lvUsos());
   if(lvRecente(u)&&!confirm(`Atenção: “${lvNome(it)}” foi ${lvQuando(u)}.\n\nO intervalo combinado é de ${lvCfg().dias} dias. Incluir mesmo assim?`))return;
-  const novo={n:it.n||'',t:it.t};if(it.d)novo.d=it.d;if(it.c&&!it.n)novo.c=it.c;LV.lista.itens.push(novo);lvSave();LV.q='';$('#lvQ').value='';lvRender();toast('Incluído na lista')}
+  const novo={n:it.n||'',t:it.t};if(it.d)novo.d=it.d;if(it.c&&!it.n)novo.c=it.c;
+  const s=LV.subst;if(s!=null&&LV.lista.itens[s]&&LV.lista.itens[s].ph){novo.cr=true;LV.lista.itens[s]=novo}else LV.lista.itens.push(novo);LV.subst=null;lvSave();LV.q='';$('#lvQ').value='';lvRender();toast('Incluído na lista')}
+// item de pregação: não é louvor, então fica fora do histórico, dos alertas e da análise
+function lvPregacao(){
+  if(LV.lista.itens.some(x=>x.pr)){toast('A Pregação já está na lista');return}
+  LV.lista.itens.push({n:'',t:'Pregação',pr:true});lvSave();lvRender();toast('Pregação incluída')}
+// Crianças: sempre há, mas às vezes o louvor ainda não foi escolhido. Fica como reserva (fora da contagem) até definir.
+function lvCriancas(){
+  if(LV.lista.itens.some(x=>x.cr)){toast('Crianças já está na lista');return}
+  LV.lista.itens.push({n:'',t:'Crianças',cr:true,ph:true});lvSave();lvRender();toast('Crianças incluído. Toque em Definir quando souber o louvor')}
 function lvAvulso(txt){txt=txt.trim().replace(/\s+/g,' ');if(!txt)return;
   const k=norm(txt),c=lvCol().find(x=>norm(x.t)===k);lvAdd(c||{n:'',t:txt})}
 
 function lvRenderSel(){const S=$('#lvSel'),it=LV.lista.itens,usos=lvUsos();
-  $('#lvTot').textContent=it.length;$('#lvTotl').textContent=(it.length===1?'louvor':'louvores')+` · ${LV.tipo} ${fmt(LV.data)}`;
+  const nr=lvReais(it).length;$('#lvTot').textContent=nr;$('#lvTotl').textContent=(nr===1?'louvor':'louvores')+` · ${LV.tipo} ${fmt(LV.data)}`;
   if(!it.length){S.innerHTML='<div class="empty">Nenhum louvor ainda. Busque abaixo pelo número ou pelo nome.</div>';return}
   S.innerHTML='';it.forEach((x,i)=>{const u=lvUltimo(x,usos),d=document.createElement('div');d.className='sitem';
-    d.innerHTML=`<span class="ord">${i+1}</span><div class="tt"></div><div class="mv"><button data-a="up" aria-label="Subir">↑</button><button data-a="dn" aria-label="Descer">↓</button><button class="x" data-a="rm" aria-label="Tirar da lista">✕</button></div>`;
-    d.querySelector('.tt').innerHTML=`${lvEsc(lvNome(x))}<small class="${lvRecente(u)?'rec':''}">${x.n?'':'Avulso · '}${u?lvEsc(lvQuando(u)):'sem registro anterior'}</small>${lvLinks(x)}`;
+    d.innerHTML=`<span class="ord">${i+1}</span><div class="tt"></div><div class="mv"><button class="cmb" data-a="cm" aria-label="Comentário para o ensaio" title="Comentário para o ensaio"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.9A8 8 0 1 1 21 12z"/></svg></button>${x.ph?'<button class="def" data-a="def">Definir</button>':''}<button data-a="up" aria-label="Subir">↑</button><button data-a="dn" aria-label="Descer">↓</button><button class="x" data-a="rm" aria-label="Tirar da lista">✕</button></div>`;
+    const nl=lvNL(x),info=x.pr?'Não conta como louvor':x.ph?(LV.subst===i?'Busque abaixo o louvor das crianças':'Louvor ainda não definido · não conta como louvor'):(x.cr?'Crianças · ':'')+(x.n?'':'Avulso · ')+(u?lvQuando(u):'sem registro anterior');
+    d.querySelector('.tt').innerHTML=`${lvEsc(lvNome(x))}<small class="${(!nl&&lvRecente(u))||LV.subst===i?'rec':''}">${lvEsc(info)}</small>${nl?'':lvLinks(x)}`;
+    if(x.cm&&LV.cmEdit!==i){const c=document.createElement('div');c.className='cmt';c.textContent='Ensaio: '+x.cm;d.appendChild(c)}
+    if(LV.cmEdit===i){const bx=document.createElement('div');bx.className='cmbox';
+      bx.innerHTML=`<textarea aria-label="Comentário para o ensaio" placeholder="Ex.: rever a letra do refrão, tom mais baixo…"></textarea><div class="cmbtns"><button data-c="cancel">Cancelar</button><button class="ok" data-c="save">Salvar comentário</button></div>`;
+      const ta=bx.querySelector('textarea');ta.value=x.cm||'';
+      bx.onclick=e=>{const c=e.target.dataset.c;if(!c)return;
+        if(c==='save'){const v=ta.value.trim();if(v)x.cm=v;else delete x.cm;lvSave()}
+        LV.cmEdit=null;lvRender()};
+      d.appendChild(bx);setTimeout(()=>ta.focus(),0)}
     d.querySelector('.mv').onclick=e=>{const a=e.target.dataset.a;if(!a)return;const L=LV.lista.itens;
+      if(a==='cm'){LV.cmEdit=LV.cmEdit===i?null:i;lvRender();return}
+      if(a==='def'){LV.subst=LV.subst===i?null:i;lvRender();if(LV.subst===i)$('#lvQ').focus();return}
+      LV.subst=null;
       if(a==='rm')L.splice(i,1);else{const j=a==='up'?i-1:i+1;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]]}
       lvSave();lvRender()};
     S.appendChild(d)})}
@@ -1067,7 +1267,7 @@ function lvRenderRes(){const R=$('#lvRes'),A=$('#lvAv'),q=LV.q.trim(),nq=norm(q)
 
 // texto no modelo da "Folha de Louvores ICM"
 function lvTexto(){const L=LV.lista.itens;
-  return `*Folha de Louvores ICM${LV.tipo==='EBD'?' · EBD':''}*\n*Data:* ${fmt(LV.data)}\n\n`+(L.length?L.map(x=>(lvNum(x)?`${lvNum(x)} - `:'')+x.t.toUpperCase()).join('\n'):'Nenhum louvor na lista.')}
+  return `*Folha de Louvores ICM${LV.tipo==='EBD'?' · EBD':''}*\n*Data:* ${fmt(LV.data)}\n\n`+(L.length?L.map(x=>(lvNum(x)?`${lvNum(x)} - `:'')+lvTxtItem(x)).join('\n'):'Nenhum louvor na lista.')}
 const LOGO_ICM='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZ4AAAB1CAMAAABJVnfIAAAAYFBMVEUAAAD29fL68Ozhn6D08e2iJCj18u6qVlnRXmPQJCjvqqulYWOxqql8dnfwdXanN0ZvEBXv57LZd4bsx7jxuMX7AwPWo6PYqKh2JCPNN0ez9/P1seGbIie3kpB9//6kRjh+bT9XAAAAIHRSTlMAEOz4mfhk8ff8DhULBQrvEwzz+fQCYpzt+gcMGu8C+ipMVnoAACe2SURBVHja7X2LeqS4zq2NjU241/1eef+3/LUk2UBV0p1kZp/J6Q7f3j2VhAJjWfKStCSM+dcOS4cJReHpk/k5vs9hkzys9YUP1vwI6JuJh+TB//rC6k8/0/KtJGQsmTVD4uEPqx/xfBPBnI0NARoTvPe09XhPH2z3Y9++k95YezeHQg4boEM/4vlOZs02phqqqoqVK4Jd/Ujnm4jHwLiZ2hjnTmX5UpaV2wT7I57vdPS1qQ9uXQ0vJ5KR+zFu38q+3XedqUlChSvLQcRT/4jnG6E33oMIuJF8ypcf7fmGKlQHwLZY/hi37wkRLityS6uyfN38iOf7aQ8BuHBYk3hM8SOe7ygebD3k+xSFtz9hne8mnt7YGLHxkHR+dOfbxQ68MeXamX0IK/MTsf524ik2x3JLirP6yfd8w52H5DLCGfU/uODbyUY/hED/9z/i+WZ27cLa09oCiZ6fKflu4pGUT73SpPbPpHwj4RjOk+YcgrXdz7R8E+F0bNWKoqjvdf2jON8RTwfj1nFLoKDemf5nTr7P0TL/IxziEA+hRsb05/heiBpejhtKM5rmZz6+m3hWYO2uh4E+/0jn2wnHroIvSHfWRah/vNHviAuQvV4Xhe//RW7b3ZjdP7nSzvaLYAaOv89bljBoWXJ+pxaP9N/a0v4RRNcvW1AjH373N+G2i2ldhQQPobZ/7+HvdKmv4vOsI28tlfNfJaHWNnYfX6MrimBt/6Vnn2kJ/7fvp3KHr1CxploJoyUTU/HEX6Y/tibYFo8R9JzwNeNxx5yJtySsX0zlGSmJUHx1OoVUrLSuLCH7d6U5eDZD4WLlAjxTck/DV58fildDfTp1pfiwXxKMT7USBpcJZ73B2RCwDDTC898hIZ6Ewh1L5+2V3B+E3T4pnmx0OqQiViSiUX5BtpLZCvYLF+RaCegKIX4amBy72vxlCkQPGopqGGKeka/NJhtGsZPYLvCvyM3UmM3WfnJQMozCBxKw13oWL+Zu9beIByW+ARtPWbm98V8sR7Bqx0gNL1wyvDfG0cQG+WMNW9R+Vt40FhqPxwCDk2PjDqRKuA1Xvf754qnFUKyr8lT4Om/y969sFgZG0l+wyl2MFXm4xT6r4i/l/vRHCZ+fSZt31o7MV5VjvRXw8rdsO4yK1sOJPFK/yz7gFxWIJVORaGJ5enmhD65gXPAbW/S8IFSe1l4wulih2oiO8uV0WtMy+jvqkYHYPIxRRc+NQrgvrkpcJ0g9qluvTy+nqjphMsuXyjmPP5Gh+6QxErYdF0qsWW9e0rH+uhH+/w2xWfZLSDoI5wT7xUIea8W/qffkPJWRt4nqBP0pyyg4MOG3h2gPjrN5BiM6thWC6GVJsCVW1YuK6MRXa/988fBzeoIFLyKer9p0Fg/pyIGsmRkbgVkbJxtGhEd5eYTCdnYolD/bp7HRf8ElrtwmXRBK6aA8f3pJWC2uX0Cc+gXRNkZeXwVuZME6Q3pzAKJSGOxoZl/5ysDZ+eKPqJ19T3aEz1OQCWNjUEnyNRuF1YoQnPvz952OkdYKlu1E0qEpMF/OI9AEN+ZqYtzSlLZtlo95xWxyFFzDPLxR7Vq7UJ56kptcDhBlJc4ySccV+dhA4nRg5H80fNP5skk8KLP6ch4BX2rMEJGMaOuG5a7VjzBG8XHjqeG6FpOnaRZALAVBDcY2VCydkKJtoj/FH151ZHtYG3MJxXqNPfe1QhXclyXdEQAc3FaDa1IORHPpqhcRD4dZu8B/51QspKOupjv4cN7x5Afbin3Tc9zAuuO5TkKuyRtaZBjzx+4+uaMRAqFc4Ru/XgWHXRpWqJKt3OYUHNKvDLUq1R5GBwjw7Ohu1ZA8TcliJHSXSCkrtmyVK/SyOC50jmNz6f9kaJDmIhSGHhUP/OpYPO1XLtY2pIODk2kkGNCn6czi2cym2JCC7B1wcjqqas3BuuSLSicsLs8r2RlLDEm5ZslC+4PZEIKLaEYODnbCAbhtvqA9tfAAGppuzDDvGMn91BkWIYjskziDidXcz0R1PlIZgcGaxtN2nqUjv7R5p6SfB/rKH13xKg/bmNqwaSfxvFTuCw9sSU9MB9ZVJHRm6yUq59B1Eo9qD3pbHbZAXxU37cFRAppg//dBfCPCFW3bS3rQp9zBlIiLJ3bS/vCIdWeaQxwwLV8WD45xZOk0iNuwhthJPFbFU7ncTAmZi+pUDusM3ByLh2MWskVJgI4u+iqQevZLqA+HOMo/tpzfsodImmMPca0T9MLL93MPrNeB7qzXe/rkgwZntK5BcTCLZ2/aFXOECyCv03pboF1cQOrBb1h/KigPRtCj5sv6vTkeWaUY7dnkMst+9oc2w8C0WY4fk5nxTh0+3ns+bc3lOuY+muhqm1Hb5F7aVReSeFAv1BvxhMioAaud8RWO1LlXGsBQFEUSrln55I+GhDK8ncONP1I88vQpjUDS8VbNy8tL3HxePHJ6dAAbzykD9StFPJJX4jAP2TEG41qTL6EB0oc9yQC0hw7JVfpilbPgWUgkuD9YPGaqp7J+6yrPzZDV+k8P3E2xLwNG2X2J+rrs7tBWsjdrt0fALEz4SpxKQW5RxMOwLvXoQf9lqfOSeIGE0qpDyNwPnHla+4QAPevmeWUvwf9PxHOx/TfYc1LcvsMTD5W5MCMAxo3FgzDwbh77Mk8/aPilF+lYsyUVzO7kwuhpHJrFY9jxFC2JKUQzxW84upC3E1ZoQz9ua47amnlPYA4FmU+KRxdUb3e/hLLfwhVt2ff22zhATnegYUDVF2w+H00osGjwzCQcV5uUrZ4ZPc5zMjQActOIcyX9rTxLJ31NI2kCToK5s3jIBsa0FRk75yNOJ39YPGkpfO+em4wGuG60DSQd8vhM3cqcIrU5Z1f7LCe2NXbiSanhYiXy+2jInfRhYTXf8ntEPG5ggj0hOCaN2skYWi8z7oNqD1othTAZ28Vl08mQ/wedvIQo67q+LIOzK2unZ/zPA22BuU5IwIFMjRHR+Lw7iQUKKh7u9pq+k/Z87TeudqaHSYqGnRXzzOPAL1a1JdCcxLPRUCYmol+c3/bmKr4re63AZq9lXBS3zjBhi5Ol2Y9ZrX6tL/hQy2jlaLqeNk88924kj20HnvGKzet/Lh47IydH2WkUxop3YipjdtOqTuKZyOYz1EdfJhEfpY+lReXW0uO1GvM5SMj6dVNsgArWLJ36YSLGnWXxGLKTCNdpJHTBJsifmt5eSxWPfYddf5/tbLPVFmaBpevY0NHXtVz88i2oJfl5aWJDIwFQa6/W8wYOe2IWNaUMe5XQKx/OWlrP5jEeOFD27robyWyq9kA6iFD4nlkci8jreDUNxxYM030hniNjibfalNE1G3XT9rB//eV3INUy+86zC7wnkBn4QSZTGcTi4yl2/xW13uZQP62SGG9k4hJC7q7mWrF7gjnp5ym5zAJIH/io2Zcsj2zZGIU9xPZ1T8G3Ioc8jTNHAsp8hUBruV1MAomHtQe7H05w6/LVvbcZkHiu0sA5BYHeBqir/MmTHI2433JsCfuNdFPSxDqzTy1Du/+K/pN0vG4M8zcJH6QVjLbIrhKKBS1JOPNn+4TFJ9vIiU6Xqhk41LYkzQhpTTxfDUtXUTEbnR4eKYmYKRWPl+xtxebobfE0EA+n+Io3oWZaSWPTa04dMPDhGJj7EyvnNKa3asbmP0zvCR6j1WJDjM4HRMoSJKvZnuCRYX5Qo/DLVUS4z5E4JVpZTxmEt6Zpo+IRb5RurrbSPBi3kU96BRlOxeP92yh/15ueKVWvG45xL8RYq+bLTYI/MKFrqNbO3eixb+wKmBt+u65IRi9VZZhWImRjfPG/g3BkzVq7Z7iVSf5nq8sc6sM9xYt6SQhR5ZE2ITbRM47Zu3xavcASDBfkTBWPNL1sz+x7nRcW9Hq1exEP55xiqeyCN+dJdP1F8ocTB2HS7brnfk39FQnZWJpyiJXLpIbAoIaprEMZq8hUFWRDzEhrl+nbZGF2/X9Q4WXrHmlK6T/pJ+KHbSxBrJdS85oY4X3BR1Pmk5I3tqAWmobnon16CokCoP0ozjeacqMZxxaF2hyE2s7zFSChuSQeSNSkaNx7Skm6Xkl0iKV4n2HS3sg412S8BkQDzaHYS7yPnzrYRsTI8iuEigfOsWRgmdOCPen/rXzEuI3QHcM4xRdhSnqKJ5S252BCWIyO21Vew8QtrEyrtsCaVBFnHtGEZ/dS09Wy99YJAc7dwIzsWTy0qiNzP+q3jYxc/7U8lapkRZiKu2wQksmWTNoaJsxIORmeAWwSum899WxgOOcAGAgZ8fVImvsZqjP9aib41UNcrucHh1PVjc0/lKTGfQ83gj4z71L/uLIhzSTJhyCop22Shrbb7cZdU2tcudDVFp2zhn/7hjeXtIdbJwnieEnUgPrdvJEGF1I0x79f76gxupJTRNlo5VzqftyTemPzB070F3bDW930E3RlfNOPXNEf5KkqfKfkHMbhavrLRMBbiV/b9wsb2rOnO44j9LDr/g3x4HbtaDKZZprZ2iZ0oA55yMW7hsQjWRl+CqFhFLy1vF2lNU88q3RQ6XM2iyjoLDppr6Pdi2Vl59VpCdh7W7QVXUetQlKg6VhHRmSEQPt5nTDPbi/JPv5d3+26KZxwqWEDsR0B4yVqXTGp5a6eCEi6x/U7xfn/dg7bPvJxwBkkK1CVaa2jxilko2H5DYwQzotalI9VngYxmDzhISMxnrXLPEkxjmaUpWEqRBZ8+EUtqpUO6Js11AckH2fcdBAcIzBm9snxbLIzXrMRtnMDNbffVkKHjlnc5KLhYkx+8JgILmu1YRkbsXwP+iJ5Ksb/45Ij5jC1ze4hLJXWIyPaGc5C4L7HwVuoZMzKirno84DpOzEVq/zTF3Hw7+EX4XAyt9dS4TdM2y+5xBNtn0dbzo8j1j7bUXK4m8ucHvybUFenVZueDXIUCl50WTflbwuUWJvCX68jDLIx4ub/Q3iwM7bf5TmcD7H1xZmrfMpMPUuHKV/xFqyqTOTMGWp4p3mKTfUkyRYWv6xW7cjTrE4vp2RZhQxnfzGdvuAcUTl5VXIkWwdiXJ8CuR8IRRJYv4yQDXvZDW+BRxI2diTMAUcalgfQBzYr2NJ4u322NvOTR2B3AKafC2heFoc+e4XTzr/PXt3ZM5R6VYbx8xjXW3i/Jn9jjRuftBjod0n0wGVZzlSyG5Yo93JprfsQPomJGfnQBJDfziYrE4zX1eklWY2Ho6qEix8xLbJp/G8g907beTCGqV6r8uXxQJFbBbYNu6f2AwtSyfW3o9ga3o7b98+WGitIxyXe1O9gjlkVoSfwMejynhHqP/2eyCmqbbnDbabnb0kKp5PAOtTCvL7KSqUPrxIdYmP/v+yIa/tMIRPHRlZFudQcoDmm43zoPX9KxA3FoWH6hjW/mHKpFTGlvAhNImC/VaDkK/fXw2Rw1Oz6rzVlMCnBW2iVrGf8bfYpnBpVTpHByGYz3fcpR/JvOqw7dhJXMEgY1GbDupu2HicghtEaF6V9xP/V/CNTPn7bq5x2iQb8N/JjvOc91j55u88KJwCAMwKcEvBBm498NfWp+6OaYmESZ++V3+J62B8Ojv/d+2KG6z7Prr1/RVB3zbPxakGuZmY1wgebFuVCA47f+GfvdfkknboTuOM65Qhau8jAZS5HBjXZra77ZqZRT+Wrn4O1GY7mJmUXUp7rZIFTL40cuHoT6NgP3ewzY9Mv3VFwttM+KX3d90gnLiOOH+YD6f7T2VwB/6Z4pmxFSBqacufvPY5ln/aS3Es4yPVqZe3qE6N8Z7ucfcQGRr5sLztzLVGCtuE6wHFMA7fPW/G/vw1dcsNBq55ceMZaQqX4xPPWv8jWvnHsJPHK7Yw8W8jd+6cz1Dob5UpMUmGC3sp+dBn/IqFs53wF7bVlm4b9gFp61D0uh/pjLdnvxtqnjibPPJqH0d+FFn1OA9vtSHt2u6w+O/PB0sZpzN2j96qW7DldMastTQokdUK8JOSVDqnEMfm8b1XiG+QqUhb7/v5onyfyvqTQvvGsaYyPEYd5E7vW/naWFCbe7S9V7hHpalV0ChrWPCOARjkU+FFElOaXLFDXLdexYNZ50GFGA6pt3rGsZIS0TqixTJqSObnPcaZ9Mnu6N9jFQ33A+OcGWLMGJg9nCYtxplNvX/h3s8Rj9O17AcXu3eGe7ROc89nDszm7an7TR03O1JPv0wTJ721YAJ0JZSXgFOwifsVSEgSYnz9MKdHFjc8CiycA+VnXR/w/9pw47ne3byJG+zxRiQFozO9wY2KDzjUxq5y928nIJLjfaUars8tZ0LqAe4Ik9oO4cJdTsVMnA2umha+crMddHJt74BYIecCctqz37IIkIycXOdsHwJVSQX7WaezByC9mo23f0R5Zw0rna+3ilEVzIEzD/KH0Kx+DiXNzaR9p0GJkkgmRl8KE2VhgacIyiPlhRFJzkUG24Ekz7imUgMvWb9kBnvpgJ3IaTCve3s2J8+0hGS4Z73PTvQk0KpPEL+Ow783Gwy/hXzwML9cz553JzMs9eK3tzGeaANqZ6k+NH1PtAFp8+hmO9KBEyRkpCajQ3ioHzCbD+AvKq514uXa68lKwkr286MvtLTvqugtm+zkRifsWNIiB65BithtT7mUxEpuySGohWZdM7nBqcy+HxeTM8xTpJFmnC17Ie1sNW+uMMRe2+n3ZtFbZ7lbAhF4pWQYSAmsiJwXP3FLScHACDT3IyHWzugDlueXuN+dVvsiD89+xfyDZL76utHfrrK6IZM1WubeuUT8L3lFndsg96oU7qwbIF3EAa6PYxpS+Oc9r8599rpXkdtGH5OwlCpXOP4NuMfLFz0u7t7OXyRNGHlSmxT80/52R8Xk1ZA1u6mamWLSQV+/Lh80q2eqGvsnu2yX51o1cF407gMSElCODAP+9b65I/zVNZ/JM0RJvuzFXN9j3VkZdNyZXjwh4W3mQ2unXZ1FEe6FBrWhd85u1eG1LaSpfsTHNaCQFSQfLr6MHuRlTVCViqyqM+2xWxwdMgjuuhE3Hw1Am0jSwuhmbUR/nyffQ5+pqLARasnddmjs6uTW+mO9qbb6CsEdo8BMoXbageXZoECbiN/PZzMpNQSQwIuQ3HLW0Yr1Ikc/zJOCUEsxfVjOl13mktzVyllBkcWsEweTxgn5Qw1MoCeXMhaX6+sA5PUMjZ8F0rTxLUbhb5mgkQ73k4mpSgC/OuJHOOtOJqEG6CBsuTB2B5Q1fl3bGtpyuJt07eVpCyIOxif7XI1jugWOY0sKTF9KjCbhoO3Xs3zGIGhAXvgY0kBbkoSgO49gzCmqxPki3sP4Ep2Jp9OZ6ba57nNbx1Ai5ommacZ+MeArl2qVr1TZkMBoJHh+wmwdb6xhGM4WTL42kXvdMZhr5fLp2cUDN0chKw1/hD55vJ+U+/PXsw8Jt8HIdWrbjnCFEd29bsRC8Eg48G77lxX6l/9GlG+b0ThsGoolosCmUl9a2rS/oWVgTABdJ44zZTx1LbHCHaWx0R7osSPWmKXzT0NexqmSW+jeAE1pS3zjyfSuE9eLicTDOxWFYO07AuMhpvuNRyMqGGXjrKH3tOGZunLBtHBiv4K8goyrVHevUZMXYxU0j+oXdbvTvGr0s1pXyZYUGyASntQbkeeoipyPLuOadfz1odotGeTzSMCRRxLNMJwC2hdxpfAfmBl+qUd9XJot+EW80xW2qE3JeaMOtaW8bg9EIoXeLZ+mzXba12zpBhq2pbzfMVMGKfQk8BaDMIeQmr9HB5JiaBHlzmKrIE4dBV7R91MIlclKM8QauDV6SNsL85jqcreQstq5C1VlzcGvcEZkDIZPjVId2r6jSdYUzR+WqOXmxAta7tCE6DFq8kZ1pQV50rZsRSmxVDUYZfpXbbqthAM/NIia/jdhGDo0Ingnpa65HKJSZBrrv1glLGLrSYuGAdzxlDBggtQcssSqOsPvCP2wc71FGasoCjOup2gryrA20eQDJA6MsB3Ts62v1IsiIIOlppZi13d8wPagsg/kFFTiuHWIfo7QPKso1qRpOBrchco+Tiie3ig1CmLbYcnXfW9uPrqNXuSEe/Dh1RHODPDZ9X1iWKFlzBbdzwISeEvXyxlffCQFhi8Iss+NAruEynVnxDbS/xkAPyuLoY8W5V/eilBKu16lTHevDACAxB8WqtlJUqt+JU6kp1lCq87LZvSg2tKgHkg5ZrjuKP/ZS9zP1D9nzF30t5Ttc7X0SPcaiPABnKkyzBpcSWhVbgoI5Q8oSZvUN2bTSM5zWKNOwe1C2Qp2fZbseRnG8XGqM8RxarqXWGa1bhbIXp4ZQQR97mh3MlyMx0F+3iRkbMp6WNDMz3wDWwwVFBzSRs4o4PM8elkbd5g6DG/PrZgIXZFdVY1ppXFVy4zj6II9Pv+MhxUay6SKJopiJJ4ICF4Sg4+/JxOHBTgPgdq3VVRU3ehvFDNboDHBSbnfm3SlZxPEXmT2oMw5VFPqj4T743H9B5gJ2eJ06LGh9uRZTiNh0zdHPWynyqsXkvJlFtVqKDrvbB+ZdcoE6TCnvEOgeIFdU8cTK83sKXBKPqX0Q8XgVjxRG0b/C+A9Kt1D/MZDN5PcvWIGkBQqzWGmQUxQW1pVZ9HPtUbYWIZQNgRQHfKTiIdNobpvAUR6mhL6cHNhvZxanJkXxzoeKtsWUxvWptFgifsIlPQ0uh7ZT7UMhlZRGECialQQy9pEH672deKhS4w+AgXZbYaXicdixAT9DwUQDvN/gyC/WoU+tvB6xqmibuGou723xVGwnIadGY2hw12C2woN4WM9s7/SXWKU5OVjIQuA1C+lG6MI1lcaLE6BXC9pyzUuOFeLZZP4CqLEz8XiX2HT0140sW2Eu0pOvICGvEWiyv9VJWNoayNBp2lTphUMWna0Nd0/iNStQBV+UiINnvltQ1fQytq1oYS1tlPTZ01sb6IRhmFj2ZqvEWF5hr68lkIKgR5u0R5ucMCQZMLRh/5RYXGgPXxmW/R7UjDb1Sj4sxMPlA0UYnTSoCujsXackgoqHB00whtBgTL2PNfOQzmHxdCZ1Gy8mAWAar6j9mMRD1l7/7NvbQbiAq4b3j17rdDB3jTW3yjk321QSwsb2RDvnVIWqUywDI88TiNFxoQnX44l4NiweOXMlS3DEWkm6Lv4mLr7NbUyDOSaw2pkmus3GcClUUUj4PE+mJEVk4+SlUD/XRSfxcC2iMWyalGNklMk+F48pjxqnWtEs8sOgmUeTI6c89QzaPEwQbhyn/kh8jhNDADDUAq+y7zmJx2Hv6VHpMIkHhVBl5H4UptDMDiIu5Uvc2ylCRsMoXQYUya87Z/G4VEpH1jkWMynibVGA98dS6kLOYkmiGDcZmqZl0Rud6d1YpuglwJ2ZIj955CKvw5FlLCkDfKbLbkEFAZgU8wv7zyxftAOCZmBg5o126DPxBHRsKzNs8+ycbubi2fCezu6YsZt88vo4wr1bmblmALBy+7cq9+vSLZf2VV0+2eLRpG8SbROX3dhUmqMLPEhTUMcFETnoepXp1mga/+c4iWcecgVyc7n1jszJ7DQE6yKX4LuinlqUROmwQNZpi7te9PcVl668nHpLfqW9c3WmnC/zEaNCOHtdjIeucQ/L4XHjoA33GawO9r3iSuw9e1sf1pk8hkLcAYVGcSPIrcKGLiMWd2zDTVXYlxx4j1fjdkyw0vONC27lNdt7xjImZRdJwy3U+nenO0IxiUdjrBdenbrbSfSvMdeTNh5NiUuu5ito4cTYwNbp49aiPRjdoEacF/VRL16nfluEH+AbtQm5RSbfHk2RM+60T8lKlZ2J64YJgx35hVO6XmNue24qaLzjB+aTa+l5KtIKahg30jrD+ed6/Ek8O0J4umnLn3jh03X33JHTucSBhlaSknJlFQIGLg5XMNN538yGBVrMqZfNq+zAvb4XJpRccxFyIrTmFKeKRy34THuCetYFl9QwWYuxFnnvXpCbdOU1jKl0/ZblOIuJ2SQep0Rhc7yxmh5y8EwXPhk0E8jDWQlyo7vFtJGnGKKIhxXxwJ2zCIuaaHy+OpIZHHWEzmd7LY2bfOhgJ9ioyutsXEZGinjrZcZ9JwulyltxWvz6nQJ6AA1QJO1TzWjFSxvRl3ilFTffzOUEkFY3G95Lml3fpAhfRLShmGV/rU0Kqq9CnYkHilkrfDD8apFBdiMCBz4Zq/TKODrfFZsNL1eTyFKdZHJVPWSBi6xKfkMU0CPbYXxRfRS7uiS/pyqreVUqXHg6FY2uTtX0tjqT3HhcWF95uJPxZPFYzcXMIIkhdIOzAR+mNsKPcZ3Do3iS3uVXX0Yst0ovAQzDu8GrnFy4Rg39Re/NwBcROfCL0R5vNH2b0t4knpN77DMFBa2cPklKGrF4EhzHPrgRDaYltsuuie5FvfqesXzlEt2Y3MZO8FIh4jlC/ElUUYKWDMZorBFfPLk94gbZLXVsEMWNYRd+oOvTqdwTUivtvNgJGZ4T97MWf1PY1WwTfH6otPdchPgfOQ5Xpu7Ejw2+QhZPIa67kRfskUmlC7FCs3hw90qD8MkS+hUqABCOamuTjRuMz17fLYLzeNvr5eUJbBXXuV6XR3OxePtBJU5PnPaeouS0Gr+7QWI66xP2FebW807HQWur4bX1VBKAgEydW/WCFcci2UQ0RHXHg2pS4J1phGlABJAdEBdaI2EFib6yW2kTKWJNwAWxQsfhK/V5i9II3l2jHm1ATNY3ZHsdn4niBdlEjU7Rtkgt7LZVGjQ8EL+kviQSGMSDrpx0jvTBRZwjbWJs5Y5qcDXk09vaGVkFrdHwU6c+DXtwNT1IAoGVdG+tlRTgZ25pTmnDs6kE9gB+BPYMcSZzo6zJlTLADti9tReVEX9CrnJ0s46w0Pva1pnuFPm9JJiF7TaaWd/rlnb79fKLqj0KF7gILwGtKk5nsgsoDRq1ToHUvQIuPXOsiCHcxU/jkX7bWPRhJSY9rrfT+zhcUcwV6J4adEM87Pk7NRf3KSJZFLMP8aiG1ah4Ek8JiEGqqwcskwu/DE5T/KQ/UfuqkHjONI0KQEQuQba35Pfc9K/inyfUF+X5pUrraq6t9H8rX7WaV8CDmTVTyK+wsdKWNKHeEqEBOUe6w7aIXdnUZHkoq22aLwljSIFxIYGZmIQ3LzxWEMT2oIxDjhrHFJWdbery0kopyMWOOM2SLocH7pUEnyvHFZ2HgbsS++B98Swe8uaOPImh4RbEpaBU5P82pBb4qRLDizP36SYwXJukzh7uKlcNwkRyNbrjPEaOGnBNYRGubJHMjdOp5sjiCXtsXVUjOF73Hn6gFltgfhMMSo+4KlgTtTPxoL+HCdor6VZInAzEkSDtPlD7MCl9MZcPt8Xk5cJlCGxLOPJWrCO/8VEwINv8GpFAjGds0OxUQB1oXyZNZpBIYMLJuxQkK3xKj6WOjoIew4VOrUg3l5o+fYABvkVeXXXI2ljIMudIM/1DplvD8YoXYNPK5CRo3bYoob7B8hYV9aRqQtl+JLgbNTl7HDnsiqEg3QAWSZfEs9ItN6atOshFMi1CFrgayGpgRJC1RyWnnlnISlPkhAke/1ZMmQvh1+WQdrjT4Ke+2uQvaqAyZpSrIvZJsyX6c7fbdUyNaaffJ6VPPDwOQlYiNiRUGEJwg7yjOlAuRbzZ5+eAY8gRayDro5HlT780nJlWj4R3Bb8tJWp7YZpNzYos0UfLjUf0DQj8sGb+Fp75+lg7jc8vYI+IZ9UqqvZpOgrCuFhm4az5HneMeYYPtZ2bbpNqVNMbcOTXAzsAuT8DP+gwpF1ddothI2G0qIteXeO8S+V22ltRn3xfofDBToRVWkDw8ms7Y15yJdKBfS86cdszmYN+RDuQiHSe4eiR41ylOUBobj1wQwwTK62hLFxyuSN+05oLmyo0B2cmSL1FW5vTNrfsQy4S4aHbljOmNMw9/TxU1Vpe78J/RNINKW635SkifLNGlnWtjRJA8L9xIO62YZYFBklYs5GwmPSJlZ6xBEIbPCOrD2zpgQZyQFcDScBukR+HRra2pasMpyrenBaVMZyAh83Z4i1cOXrAUd9nU6GA0iO6iis0ppW+wA6AkPO7BZ0M9xnfLPnHgyZ+zYEducgt1DkCxBC7NGJiJwpkceOqRwQwagJJZ+5cOHCeXbzOzS1y1TEetkXbV8wsbjHrqaW4geCj127VpHpO+BAdJInrF9xIMIeaQF/Q3uAmFfs5yWjxDRBUWq9VUlumBphjVN8NdIAbjwF16PSVG9c845nQz8QRVkRTqQ57fmfNDW3puH1TfaB53HFmmZPLeoCZRfNL56256PDGy48+bXgSaHjMfKDxGHnDiaxPDO5mpN66BQYES4S5CTeOT3JNXhCJoO53NGkynU5BTJlMdn+cW9CDrXJL6KKNuG/42whqzmiKlGRjHhzYJ/xXNG5sG/oRvBemsnSNwuORo/u9NfxXkjUMSzOCX1NoMjC9XhQqc+hSfA/knh7X1UZDDTqqXK9o3mYStmmabhyvNcyahB9QtF6kvhZtgyG1mvgxKegukYO2bTvcAr4d7drMGuAGlPSY8h96gq7HVfaFafA/P5IrLTQd3GCUJ6ppQCNjaXqufndtSOJt15FkmRcn0YxOnwhzqPuvwVDptlfGCua6R6cbvr30scW0eryKck71nmjN/L4VYWIpbUx+uZq6NYLSNuf6BiGyLhtfgPPV1loKH0LuxJtfKpaap3FPSDpfvMbM/uJg3SoT6NhLe6TQhtQPk9+/nO7Cf7FCN2bDzlQzeRybB0wLI0g163vl+aCr8VsC+emYIkJylUEKZ2Si3yVyYG6gJDy2TL2bCtO4YyfPcfqrD6kq1Vxk2kMwT8PiIjsmF10bLbXhWgNwwow6NKZFaaKRHq32woutG7lUA3rUyKpHCLbO/C6jraYu3GYcLlFqnMvIh6karPkaQDK7Fuojhbw1F5a1TFzFYmP8x4uta+r8ChimfVolmdZMZb0oPVOmLxPVeQXLgKXChPfwsdXRm7ZpUvKuZWxpWmSbfN8wN5ZH2DPbOSRuhaeBEWAOKzIsHV+EE1Seh9dwSddl1/lZx06eLvDLRmxzPLGgDSkuIIsxCgl2GdXp6UqdRJ7mpRTj2My8+nq307pPWK6O1LfTN+yYuuNDTtUyaX7CIJ3y5H51zmcH6WLXAcTtVPfFira7Tl5bdbejsblyodOmTqCodUabwgn/u5UHm72tZ2pFjpKK1VS7plX887f7mLaXsXetzTKz59rnTCt4X/l0pfsKIRuPdWEDi7r9jkc+K/WrjUkVYulqK9xeyeCdFhF2nZkmuddnNfZN8rx0+JkVIs3qbfKP7QdKRMT5FGuQiqT4hQfnbEjP3Lt/ahaZQ02tndUdvF9jqqftbGrANn2RP4tJnpcYMKl4l6Nzb9Xvp5IBGczq8e4Su1Mas00GNti3OwYhDbQosLLvvstA8xSpQOlXhSTnx1vZ90r63hrRlLLOr4BJ8WY/e7emlzZTiwK+RQuKXxf9vVVM+NCPcXa7eYFOu6i/eagCeyi/n7920KYC4VrNlIy5W7VvjCOvikUTvKlZhV0MOnlbTyyD/wOlu3tN4RAAFQAAAABJRU5ErkJggg==';
 let lvLogo=null;
 function lvLogoImg(){return lvLogo||(lvLogo=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=LOGO_ICM}))}
@@ -1089,7 +1289,7 @@ async function lvImagem(){
   const fit=(t,w)=>{if(g.measureText(t).width<=w)return t;while(t.length>1&&g.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
   L.forEach((x,i)=>{const y=top+hh+3+rh*i+rh/2;
     g.fillStyle='#111111';g.textAlign='center';g.font=`700 ${fs*1.12}px ${F}`;g.fillText(lvNum(x),162,y);
-    g.textAlign='left';let f2=fs;const t=x.t.toUpperCase();g.font=`400 ${f2}px ${F}`;
+    g.textAlign='left';let f2=fs;const t=lvTxtItem(x);g.font=`400 ${f2}px ${F}`;
     while(f2>fs*.75&&g.measureText(t).width>W-81-270){f2-=1;g.font=`400 ${f2}px ${F}`}
     g.fillText(fit(t,W-81-270),270,y);
     g.fillStyle='#E8E8E8';g.fillRect(54,y+rh/2,W-108,2)});
@@ -1104,19 +1304,20 @@ function lvBaixar(blob,nome){const a=document.createElement('a');a.href=URL.crea
 function lvRenderHist(){const H=$('#lvHist'),o=Object.values(lvAll()).filter(l=>!l.del&&l.itens&&l.itens.length).sort((a,b)=>b.d.localeCompare(a.d)||a.t.localeCompare(b.t));
   if(!o.length){H.innerHTML='<div class="empty">Nenhuma lista salva ainda.</div>';return}
   H.innerHTML='';o.forEach(l=>{const d=document.createElement('div');d.className='lrow';
-    d.innerHTML=`<span class="num">${l.itens.length}</span><div class="tt">${l.t} ${fmt(l.d)}<small></small></div>`;
+    d.innerHTML=`<span class="num">${lvReais(l.itens).length}</span><div class="tt">${l.t} ${fmt(l.d)}<small></small></div>`;
     d.querySelector('small').textContent=l.itens.map(lvNome).join(' · ');
     d.onclick=()=>{LV.data=l.d;LV.tipo=l.t;$('#lvData').value=l.d;lvSyncTipo();lvLoad();lvTab('montar');lvRender()};H.appendChild(d)})}
 function lvRenderAnal(){const X=lvCfg().dias;document.querySelectorAll('.lvX').forEach(e=>e.textContent=X);$('#lvDias').value=X;
-  const hoje=today(),ls=Object.values(lvAll()).filter(l=>!l.del&&(l.itens||[]).length&&(!LV.per||dDiff(hoje,l.d)<LV.per)&&l.d<=hoje);
-  const c={},nome={},datas={};ls.forEach(l=>l.itens.forEach(it=>{const k=lvId(it);c[k]=(c[k]||0)+1;nome[k]=lvNome(it);(datas[k]=datas[k]||[]).push(l.d)}));
+  const hoje=today(),per=Object.values(lvAll()).filter(l=>!l.del&&(l.itens||[]).length&&(!LV.per||dDiff(hoje,l.d)<LV.per)&&l.d<=hoje),ls=per.filter(l=>lvReais(l.itens).length);
+  const nPreg=per.filter(l=>l.itens.some(x=>x.pr)).length,nCri=per.filter(l=>l.itens.some(x=>x.ph)).length;
+  const c={},nome={},datas={};ls.forEach(l=>l.itens.forEach(it=>{if(lvNL(it))return;const k=lvId(it);c[k]=(c[k]||0)+1;nome[k]=lvNome(it);(datas[k]=datas[k]||[]).push(l.d)}));
   const tot=Object.values(c).reduce((a,b)=>a+b,0),dist=Object.keys(c).length;
   const rep={};Object.entries(datas).forEach(([k,a])=>{a.sort();for(let i=1;i<a.length;i++)if(dDiff(a[i],a[i-1])<X)rep[k]=(rep[k]||0)+1});
   const nrep=Object.values(rep).reduce((a,b)=>a+b,0);
-  $('#lvNums').innerHTML=`<div><b>${ls.length}</b><span>cultos com lista</span></div><div><b>${dist}</b><span>louvores diferentes</span></div><div><b>${tot?Math.round(nrep/tot*100):0}%</b><span>repetidos antes de ${X} dias</span></div>`;
+  $('#lvNums').innerHTML=`<div><b>${ls.length}</b><span>cultos com lista</span></div><div><b>${dist}</b><span>louvores diferentes</span></div><div><b>${tot?Math.round(nrep/tot*100):0}%</b><span>repetidos antes de ${X} dias</span></div><p class="note" style="grid-column:1/-1;margin:2px 0 0">Fora da contagem: Pregação em ${nPreg} ${nPreg===1?'culto':'cultos'} · Crianças sem louvor definido em ${nCri}</p>`;
   const bars=(el,obj,vazio)=>{const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]||nome[a[0]].localeCompare(nome[b[0]])).slice(0,20),mx=e.length?e[0][1]:1;
     el.innerHTML=e.length?e.map(([k,v])=>`<div class="br"><div class="tt">${lvEsc(nome[k])}<div style="width:${Math.max(4,v/mx*100)}%"></div></div><b>${v}</b></div>`).join(''):`<div class="empty">${vazio}</div>`};
-  bars($('#lvRank'),c,'Sem listas no período.');bars($('#lvRep'),rep,'Nenhuma repetição dentro do intervalo. 🙌');
+  lrRender();bars($('#lvRank'),c,'Sem listas no período.');bars($('#lvRep'),rep,'Nenhuma repetição dentro do intervalo. 🙌');
   const nc=lvCol().length;$('#lvColInfo').textContent=nc?`${nc} louvores no catálogo (coletânea, avulsos e CIAs).`:'Ainda vazia. Conecte a planilha abaixo ou cole o índice aqui.'}
 
 function lvTab(v){[...$('#lvTabs').children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));
@@ -1124,20 +1325,55 @@ function lvTab(v){[...$('#lvTabs').children].forEach(b=>b.classList.toggle('on',
 function lvSyncTipo(){[...$('#lvTipo').children].forEach(b=>b.classList.toggle('on',b.dataset.t===LV.tipo))}
 function lvRender(){lvRenderSel();const t=LV.tab||'montar';if(t==='montar')lvRenderRes();else if(t==='enviar')lvRenderEnviar();else if(t==='hist')lvRenderHist();else lvRenderAnal();lvSyncInfo()}
 
-// ----- sincronização com a planilha (Apps Script) -----
+// ----- Relatório de louvores do período (exportável) -----
+const LR={de:'',ate:'',t:'',cm:false};
+function lrPadrao(){const h=today(),d=new Date(h+'T12:00');d.setDate(d.getDate()-(LV.per||36500));LR.ate=h;LR.de=d.toISOString().slice(0,10);$('#lvRde').value=LR.de;$('#lvRate').value=LR.ate}
+function lrDados(){
+  const L=Object.values(lvAll()).filter(l=>!l.del&&(l.itens||[]).length&&l.d>=LR.de&&l.d<=LR.ate&&(!LR.t||l.t===LR.t)&&(!LR.cm||l.itens.some(x=>x.cm))).sort((a,b)=>a.d.localeCompare(b.d)||a.t.localeCompare(b.t));
+  const m={},cat=new Map(lvCol().map(c=>[lvId(c),c]));
+  L.forEach(l=>l.itens.forEach(it=>{if(lvNL(it)||(LR.cm&&!it.cm))return;const k=lvId(it),o=m[k]=m[k]||{n:it.n||'',t:it.t,c:(cat.get(k)||{}).c||'',v:0,ds:[]};o.v++;o.ds.push(`${fmt(l.d)} (${l.t})`);o.p=o.p||l.d;o.u=l.d}));
+  const rows=Object.values(m).sort((a,b)=>b.v-a.v||(parseInt(a.n)||1e9)-(parseInt(b.n)||1e9)||a.t.localeCompare(b.t));
+  const notas=[];L.forEach(l=>l.itens.forEach(it=>{if(it.cm)notas.push({d:l.d,t:l.t,n:it.n||'',nome:it.t,cm:it.cm})}));
+  return {L,rows,notas,total:rows.reduce((a,r)=>a+r.v,0),
+    cultos:L.filter(l=>lvReais(l.itens).length).length,
+    preg:L.filter(l=>l.itens.some(x=>x.pr)).length,
+    cri:L.filter(l=>l.itens.some(x=>x.cr&&!x.ph)).length,
+    pend:L.filter(l=>l.itens.some(x=>x.ph)).length}}
+function lrRender(){if(!LR.de)lrPadrao();const D=lrDados(),B=$('#lvRprev');
+  B.innerHTML=`<p class="note" style="margin:0 0 4px"><b>${D.total}</b> louvores entoados · <b>${D.rows.length}</b> diferentes · <b>${D.cultos}</b> ${D.cultos===1?'lista':'listas'}${D.notas.length?` · <b>${D.notas.length}</b> ${D.notas.length===1?'comentário':'comentários'} para ensaio`:''}<br>Pregação em ${D.preg} · Crianças com louvor em ${D.cri}, sem louvor definido em ${D.pend}</p>`+
+    (D.rows.length?`<div class="bars">${D.rows.slice(0,10).map(r=>`<div class="br"><div class="tt">${lvEsc(lvNome(r))}</div><b>${r.v}</b></div>`).join('')}</div>${D.rows.length>10?`<p class="note">+ ${D.rows.length-10} no arquivo exportado.</p>`:''}`:'<div class="empty">Nenhum louvor no período.</div>')}
+function lrCsv(){const D=lrDados(),q=s=>`"${String(s).replace(/"/g,'""')}"`;
+  const rows=[['numero','louvor','colecao','vezes','primeira_vez','ultima_vez','datas']];
+  D.rows.forEach(r=>rows.push([r.n,r.t,r.c,r.v,fmt(r.p),fmt(r.u),r.ds.join(' | ')]));
+  if(D.notas.length){rows.push([]);rows.push(['comentarios para ensaio']);rows.push(['data','culto','numero','louvor','comentario']);
+    D.notas.forEach(x=>rows.push([fmt(x.d),x.t,x.n,x.nome,x.cm]))}
+  return '\ufeff'+rows.map(r=>r.map(q).join(';')).join('\n')}
+function lrPdf(){const D=lrDados(),P=$('#relPrint'),tt=document.title;
+  P.innerHTML=`<div class="pp-head"><b>Louvores entoados</b><span>${fmt(LR.de)} a ${fmt(LR.ate)}${LR.t?' · '+LR.t:''}</span></div><main><p class="note"><b>${D.total}</b> louvores entoados · <b>${D.rows.length}</b> diferentes · ${D.cultos} listas. Pregação em ${D.preg} · Crianças com louvor em ${D.cri}, sem louvor definido em ${D.pend}.</p>
+    <table class="lrt"><thead><tr><th>Nº</th><th>Louvor</th><th>Coleção</th><th class="n">Vezes</th><th>Última vez</th></tr></thead><tbody>${D.rows.map(r=>`<tr><td>${lvEsc(r.n)}</td><td>${lvEsc(r.t)}</td><td>${lvEsc(r.c)}</td><td class="n"><b>${r.v}</b></td><td>${fmt(r.u)}</td></tr>`).join('')}</tbody></table>${D.notas.length?`<h3 class="rsec">Comentários para ensaio</h3><table class="lrt"><thead><tr><th>Data</th><th>Culto</th><th>Louvor</th><th>Comentário</th></tr></thead><tbody>${D.notas.map(x=>`<tr><td>${fmt(x.d)}</td><td>${lvEsc(x.t)}</td><td>${lvEsc((x.n?x.n+' · ':'')+x.nome)}</td><td>${lvEsc(x.cm)}</td></tr>`).join('')}</tbody></table>`:''}</main>`;
+  document.title=`Louvores-${LR.de}-a-${LR.ate}`;
+  const fim=()=>{document.title=tt;P.innerHTML='';window.removeEventListener('afterprint',fim)};
+  window.addEventListener('afterprint',fim);window.print()}
+
+// ----- sincronização com o banco (Firestore) -----
 let lvTimer=null,lvSyncing=false,lvLast=null,lvErr='';
-function lvSyncInfo(){const u=lvCfg().url,p=Object.values(lvAll()).filter(l=>l.pend).length;
-  $('#lvSync').textContent=!u?'Histórico salvo só neste aparelho':lvSyncing?'Sincronizando com a planilha…':lvErr?`Sem conexão com a planilha${p?` · ${p} pendente(s)`:''}`:p?`${p} alteração(ões) a enviar`:lvLast?`Planilha em dia · ${lvLast}`:'Planilha conectada'}
-function lvSyncSoon(){clearTimeout(lvTimer);if(lvCfg().url)lvTimer=setTimeout(lvSync,1200)}
-async function lvSync(){const url=lvCfg().url;if(!url||lvSyncing)return;lvSyncing=true;lvSyncInfo();
-  try{const o=lvAll(),pend=Object.values(o).filter(l=>l.pend).map(({pend,...l})=>l);
-    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({acao:'sync',listas:pend,cat:Date.now()-(lsGet(LK+'colt2',0))>864e5||!lsGet(LK+'colp',[]).length||!lsGet(LK+'ext',null)})});
-    const j=await r.json();if(!j.ok)throw new Error(j.erro||'erro');
-    const n={},atual=lvAll();(j.listas||[]).forEach(l=>{n[lvKey(l.d,l.t)]=l});
-    // mantém o que mudou aqui durante o envio
-    Object.entries(atual).forEach(([k,l])=>{if(l.pend&&!pend.some(p=>lvKey(p.d,p.t)===k&&p.upd===l.upd))n[k]=l});
-    lvSetAll(n);if(j.catalogo&&j.catalogo.length){lsSet(LK+'colp',j.catalogo.map(([n,t,c,tom,tema,d,l,p,e])=>{const o={n,t,c,tom,tema};if(d)o.d=d;if(l)o.l=l;if(p)o.p=p;if(e)o.e=e;return o}));lsSet(LK+'colt2',Date.now());if(j.extras)lsSet(LK+'ext',j.extras);lvColCache=null}lvErr='';const d=new Date();lvLast=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
-    if(!$('#louv').classList.contains('hidden')){const k=lvKey(LV.data,LV.tipo);if(!(atual[k]&&atual[k].pend))lvLoad();lvRender()}
+function lvSyncInfo(){const p=Object.values(lvAll()).filter(l=>l.pend).length;
+  $('#lvSync').textContent=!lvOn()?'Histórico salvo só neste aparelho':lvSyncing?'Sincronizando com o banco…':lvErr?`Sem conexão com o banco${p?` · ${p} pendente(s)`:''}`:p?`${p} alteração(ões) a enviar`:lvLast?`Banco em dia · ${lvLast}`:'Banco conectado'}
+function lvSyncSoon(){clearTimeout(lvTimer);if(lvOn())lvTimer=setTimeout(lvSync,1200)}
+// envia as listas alteradas aqui; baixa o catálogo (no máximo 1 vez por dia, ou se forçado) e as listas
+async function lvSync(force){if(!lvOn()||lvSyncing)return;lvSyncing=true;lvSyncInfo();
+  try{const F=await fbReady,o=lvAll();
+    Object.entries(o).filter(([k,l])=>l.pend).forEach(([k,l])=>{const {pend,...x}=l;
+      F.salvarLista(k,x).then(()=>{const a=lvAll();if(a[k]&&a[k].upd===l.upd){a[k].pend=false;lvSetAll(a);lvSyncInfo()}}).catch(()=>{})});
+    if(force||Date.now()-lsGet(LK+'colt2',0)>864e5||!lsGet(LK+'colp',[]).length){
+      const [cat,cfg]=await Promise.all([F.louvores(),F.louvoresConfig()]);
+      if(cat.length){lsSet(LK+'colp',cat.map(({n,t,c,tom,tema,l,p,e})=>({n:n||'',t,c:c||'',tom:tom||'',tema:tema||'',...(l?{l}:{}),...(p?{p}:{}),...(e?{e}:{})})));lsSet(LK+'colt2',Date.now());lvColCache=null}
+      if(cfg.letra)lsSet(LK+'ext',{letra:cfg.letra})}
+    const n={};(await F.listasLouvor()).forEach(l=>{n[lvKey(l.d,l.t)]=l});
+    // mantém o que ainda não foi enviado
+    const atual=lvAll();Object.entries(atual).forEach(([k,l])=>{if(l.pend)n[k]=l});
+    lvSetAll(n);lvErr='';const d=new Date();lvLast=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    if(!$('#louv').classList.contains('hidden')){const k=lvKey(LV.data,LV.tipo);if(!(n[k]&&n[k].pend))lvLoad();lvRender()}
   }catch(e){lvErr=String(e.message||e)}
   lvSyncing=false;lvSyncInfo()}
 
@@ -1173,10 +1409,11 @@ function catFechar(){$('#catDet').classList.add('hidden')}
 function catAbrir(){if(!lsGet(LK+'ext',null))lsDel(LK+'colt2');$('#catBack').textContent=DB?'‹ Início':'‹ Entrar';show('cat');$('#foot').classList.toggle('hidden',!DB);catRender();lvSync().then(()=>{if(!$('#cat').classList.contains('hidden'))catRender()})}
 function lvAbrir(){LV.data=$('#lvData').value||today();lvLoad();$('#lvAdm').classList.toggle('hidden',!DB);
   $('#lvBack').textContent=DB?'‹ Início':'‹ Entrar';lvTab('montar');show('louv');$('#foot').classList.toggle('hidden',!DB);sizeNavLv();lvSync()}
-// a lista de louvores funciona sem senha (aberta na tela de entrada); Ajustes só com senha
+// a lista de louvores funciona sem login (aberta na tela de entrada); Ajustes só com conta Google
 function setupLouv(){
   LV.data=today();$('#lvData').value=LV.data;
   $('#openLouv').onclick=lvAbrir;$('#lockLouv').onclick=lvAbrir;
+  $('#openAfin').onclick=()=>show('afin');$('#afinBack').onclick=()=>goHome();
   $('#openCat').onclick=catAbrir;$('#lockCat').onclick=catAbrir;$('#catBack').onclick=()=>DB?goHome():show('lock');$('#catDet').onclick=e=>{if(e.target.id==='catDet')catFechar()};
   $('#catQ').oninput=e=>{CT.q=e.target.value;catRender()};
   $('#catCol').onclick=e=>{const c=e.target.dataset.c;if(c===undefined)return;CT.c=c;[...$('#catCol').children].forEach(b=>b.classList.toggle('on',b.dataset.c===c));catRender()};
@@ -1187,6 +1424,12 @@ function setupLouv(){
   $('#lvTipo').onclick=e=>{const t=e.target.dataset.t;if(!t)return;LV.tipo=t;lvSyncTipo();lvLoad();lvRender()};
   $('#lvTabs').onclick=e=>{const v=e.target.dataset.v;if(v)lvTab(v)};
   $('#lvQ').oninput=e=>{LV.q=e.target.value;lvRenderRes()};
+  $('#lvPreg').onclick=lvPregacao;$('#lvCri').onclick=lvCriancas;
+  $('#lvRde').onchange=e=>{LR.de=e.target.value||LR.de;lrRender()};$('#lvRate').onchange=e=>{LR.ate=e.target.value||LR.ate;lrRender()};
+  $('#lvRcm').onclick=e=>{const c=e.target.dataset.c;if(c===undefined)return;LR.cm=c==='1';[...$('#lvRcm').children].forEach(b=>b.classList.toggle('on',b.dataset.c===c));lrRender()};
+  $('#lvRtipo').onclick=e=>{const t=e.target.dataset.t;if(t===undefined)return;LR.t=t;[...$('#lvRtipo').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));lrRender()};
+  $('#lvRcsv').onclick=()=>lvBaixar(new Blob([lrCsv()],{type:'text/csv;charset=utf-8'}),`louvores-${LR.de}-a-${LR.ate}.csv`);
+  $('#lvRpdf').onclick=lrPdf;
   $('#lvQ').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=LV.q.trim();if(!q)return;
     const c=lvCol().find(x=>x.n===q)||lvCol().find(x=>x.d===q);if(c)lvAdd(c);else if(!/^\d+$/.test(q))lvAvulso(q)});
   $('#lvCopy').onclick=()=>copyText(lvTexto());
@@ -1195,29 +1438,24 @@ function setupLouv(){
     if(navigator.canShare&&navigator.canShare({files:[f],text})){try{await navigator.share({files:[f],text})}catch(e){}return}
     toast('Este aparelho não envia imagem direto: baixe a imagem e envie junto');location.href='https://wa.me/?text='+encodeURIComponent(text)};
   $('#lvDown').onclick=async()=>{LV.img=LV.img||await lvImagem();lvBaixar(LV.img,lvArq())};
-  $('#lvPer').onclick=e=>{const p=e.target.dataset.p;if(p===undefined)return;LV.per=+p;[...$('#lvPer').children].forEach(b=>b.classList.toggle('on',b.dataset.p===p));lvRenderAnal()};
+  $('#lvPer').onclick=e=>{const p=e.target.dataset.p;if(p===undefined)return;LV.per=+p;LR.de='';[...$('#lvPer').children].forEach(b=>b.classList.toggle('on',b.dataset.p===p));lvRenderAnal()};
   $('#lvDias').onchange=e=>{const v=Math.min(120,Math.max(1,parseInt(e.target.value)||7));lsSet(LK+'cfg',Object.assign(lsGet(LK+'cfg',{}),{dias:v}));lvRenderAnal();toast(`Aviso para menos de ${v} dias`)};
   $('#lvColImp').onclick=()=>{const col=lsGet(LK+'col',{});let n=0;
     $('#lvColTxt').value.split('\n').forEach(l=>{const m=l.trim().match(/^(\d+[A-Za-z]?)\s*[-–—.:)·]?\s+(.+)$/);if(m){col[m[1]]=m[2].trim();n++}});
     if(!n){toast('Nenhuma linha no formato “número - nome”');return}
     lsSet(LK+'col',col);lvColCache=null;$('#lvColTxt').value='';lvRenderAnal();toast(`${n} louvores importados`)};
-  $('#lvUrl').value=lsGet(LK+'cfg',{}).url||'';
-  $('#lvUrlSave').onclick=()=>{const u=$('#lvUrl').value.trim();if(u&&!/^https:\/\/script\.google\.com\//.test(u)){toast('Use o endereço do Apps Script (script.google.com)');return}
-    const o=lvAll();if(u)Object.values(o).forEach(l=>l.pend=true);lvSetAll(o);
-    lsSet(LK+'cfg',Object.assign(lsGet(LK+'cfg',{}),{url:u}));toast(u?'Planilha salva':'Planilha removida');lvSync();lvSyncInfo()};
-  $('#lvSyncNow').onclick=async()=>{if(!lvCfg().url){toast('Informe o endereço da planilha');return}await lvSync();toast(lvErr?'Não foi possível sincronizar':'Sincronizado')};
+  $('#lvSyncNow').onclick=async()=>{if(!lvOn()){toast('Entre com a conta Google para atualizar');return}await lvSync(true);toast(lvErr?'Não foi possível atualizar':'Banco de louvores atualizado')};
   $('#lvCsv').onclick=()=>lvBaixar(new Blob([lvCsv()],{type:'text/csv'}),'louvores-historico.csv');
   $('#lvBkp').onclick=()=>copyText(JSON.stringify({louvores:1,listas:lvAll(),col:lsGet(LK+'col',{})}));
   $('#lvRest').onclick=()=>{try{const j=JSON.parse($('#lvColTxt').value);if(!j.louvores)throw 0;
       const o=lvAll();Object.entries(j.listas||{}).forEach(([k,l])=>{if(!o[k]||(l.upd||0)>(o[k].upd||0))o[k]=Object.assign(l,{pend:true})});lvSetAll(o);
       lsSet(LK+'col',Object.assign(lsGet(LK+'col',{}),j.col||{}));lvColCache=null;$('#lvColTxt').value='';lvRenderAnal();lvSyncSoon();toast('Backup restaurado')}
     catch(e){toast('Cole o backup na caixa da coletânea e toque de novo')}};
-  if(lvCfg().url)lvSync();
+  lvSync();
 }
 
 new ResizeObserver(sizeNavLv).observe(document.querySelector('#louv header'));
 setupLouv();
-const saved=lsGet('pc1:pw',null); if(saved) login(saved,true);
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 <script type="module" src="fb.js"></script>

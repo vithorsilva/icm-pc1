@@ -17,6 +17,10 @@ O app usa o Firestore do projeto **db-icm-app** e login com conta Google. A conf
 
 Todo mês, repita o passo 2 com a listagem nova.
 
+**Louvores (uma vez, e de novo quando a coletânea mudar):** em **Administração › Coletânea de louvores**, escolha o arquivo `louvores-banco-2027.json` e toque em **Gravar louvores no banco**. Ele substitui o catálogo e acrescenta as listas de culto que vierem no arquivo. Depois disso, a lista de louvores lê e grava só no banco; a planilha e o Apps Script deixam de ser usados.
+
+Ordem: publique primeiro as regras novas (passo 3 acima), depois importe o catálogo. Sem as regras novas, a gravação do catálogo é recusada.
+
 ## O que fica no banco
 
 | Coleção | Conteúdo | Quem lê |
@@ -26,6 +30,8 @@ Todo mês, repita o passo 2 com a listagem nova.
 | `config/dono` | e-mail de quem configurou o app (criado uma vez) | quem tem acesso |
 | `config/listagem` | referência e total da última importação | quem tem acesso |
 | `membros/{id}` | nome, nome completo, grupo, categoria, situação, sexo, aniversário (dd/mm) | geral: todos; líder: só o grupo |
+| `louvores/{id}` | catálogo de louvores: número, nome, coleção, tom, tema e links (letra e cifra, partitura, ensaio) | qualquer conta Google; só administradores gravam |
+| `listas/{data\|tipo}` | listas de louvores de cada culto | quem tem acesso |
 | `presencas/{tipo_data_escopo}` | tipo, data, escopo, nomes marcados, visitantes sem cadastro, quem gravou | geral: todos; líder: só o grupo |
 
 Nenhum dado pessoal fica neste repositório.
