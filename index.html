@@ -570,7 +570,7 @@ h3.rsec{font-size:.98rem;margin:20px 0 2px}
     </div>
   </main>
 </div>
-<footer id="foot" class="hidden">App Gestão PC1 · <span id="footRef">listagem de 01/11/2026</span> · versão 2026.12.32 · <button id="out">Sair</button></footer>
+<footer id="foot" class="hidden">App Gestão PC1 · <span id="footRef">listagem de 01/11/2026</span> · versão 2026.12.33 · <button id="out">Sair</button></footer>
 
 <script>
 // Ajustes de nome de grupo (valem até a próxima listagem já trazer o nome novo)
@@ -580,7 +580,16 @@ const $=s=>document.querySelector(s);
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let DB=null, st={tipo:'Culto',data:'',grupo:'',q:'',f:{A:true,C:true,M:true,V:true,N:false}}, rec={p:[],va:0,vc:0}, ready=false;
 
-function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function lsGet(k,d){try{const v=localStorage.getItem(k);if(v==null)return d;const o=JSON.parse(v);
+  if(o&&k.startsWith('pc1:rec:')){if(o.p)o.p=nomesAtuais(o.p);if(o.imp)o.imp=nomesAtuais(o.imp)}return o}catch(e){return d}}
+// presenças gravadas com outra grafia (maiúsculas, acentos, espaços) passam a apontar para o nome atual da listagem
+const chaveNome=n=>norm(String(n)).replace(/\s+/g,' ').trim();
+let nomesIdx={lista:null,exatos:null,porChave:null};
+function nomesAtuais(p){if(!Array.isArray(p)||!DB||!DB.p)return p;
+  if(nomesIdx.lista!==DB.p){const porChave=new Map();
+    for(const [n] of DB.p){const c=chaveNome(n);porChave.set(c,porChave.has(c)?null:n)} // null: dois membros com a mesma chave, não troca
+    nomesIdx={lista:DB.p,exatos:new Set(DB.p.map(m=>m[0])),porChave}}
+  return [...new Set(p.map(n=>nomesIdx.exatos.has(n)?n:nomesIdx.porChave.get(chaveNome(n))||n))]}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
 function show(id){['lock','home','marc','rev','louv','cat','adm','rel','afin'].forEach(s=>$('#'+s).classList.toggle('hidden',s!==id));$('#foot').classList.toggle('hidden',id==='lock');window.scrollTo(0,0)}
@@ -897,7 +906,7 @@ function pReceber(lista){let mudou=false;
   if(!$('#marc').classList.contains('hidden')){load();render()}else if(!$('#home').classList.contains('hidden'))goHome()}
 // aplica o registro do banco: se o do banco for mais novo, substitui; se o local for mais novo (o relógio do aparelho pode estar errado),
 // ainda acrescenta os nomes que o banco tem e este aparelho não tem, para ninguém ficar de fora. Devolve true se mudou.
-function pAplicar(k,d){const l=lsGet(k,null);
+function pAplicar(k,d){const l=lsGet(k,null);d={...d,p:nomesAtuais(d.p||[])};
   if(!l||(d.upd||0)>(l.upd||0)){lsSet(k,pLocal(d));return true}
   const falta=(d.p||[]).filter(n=>!(l.p||[]).includes(n));
   if(!falta.length)return false;
